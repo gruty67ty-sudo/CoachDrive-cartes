@@ -1,0 +1,69 @@
+name: Préparer les cartes CoachDrive
+
+on:
+  schedule:
+    - cron: "17 3 2 * *" # le 2 de chaque mois vers 4 h (heure française)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  cartes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - name: Récupérer le dépôt
+        uses: actions/checkout@v4
+
+      - name: Installer Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Installer les outils OpenStreetMap
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y osmium-tool
+          pip install osmium
+
+      - name: Télécharger les données OpenStreetMap (Geofabrik)
+        run: |
+          mkdir -p work
+          for r in pays-de-la-loire bretagne basse-normandie haute-normandie; do
+            curl -fsSL --retry 3 -o "work/$r.osm.pbf" "https://download.geofabrik.de/europe/france/$r-latest.osm.pbf"
+            curl -fsSL --retry 3 -o "work/$r.poly" "https://download.geofabrik.de/europe/france/$r.poly"
+          done
+          ls -lh work
+
+      - name: Fusionner et garder les routes
+        run: |
+          osmium merge work/pays-de-la-loire.osm.pbf work/bretagne.osm.pbf work/basse-normandie.osm.pbf work/haute-normandie.osm.pbf -o work/all.osm.pbf
+          osmium tags-filter work/all.osm.pbf \
+            w/highway=motorway,motorway_link,trunk,trunk_link,primary,primary_link,secondary,secondary_link,tertiary,tertiary_link,unclassified,residential,living_street \
+            n/highway=traffic_signals,stop,give_way,mini_roundabout \
+            n/traffic_sign \
+            -o work/roads.osm.pbf
+          osmium tags-filter work/all.osm.pbf r/boundary=administrative -o work/bounds.osm.pbf
+          rm work/all.osm.pbf work/pays-de-la-loire.osm.pbf work/bretagne.osm.pbf work/basse-normandie.osm.pbf work/haute-normandie.osm.pbf
+          ls -lh work
+
+      - name: Construire les cartes
+        run: python3 build_maps.py work out
+
+      - name: Publier les cartes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view cartes >/dev/null 2>&1 || gh release create cartes --title "Cartes CoachDrive" \
+            --notes "Cartes générées automatiquement chaque mois à partir d'OpenStreetMap. Données © contributeurs OpenStreetMap, licence ODbL."
+          gh release upload cartes out/* --clobber
+
+      - name: Garder la mise à jour mensuelle active
+        run: |
+          date -u +"%Y-%m-%d %H:%M UTC" > derniere-mise-a-jour.txt
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add derniere-mise-a-jour.txt
+          git commit -m "Cartes du $(date -u +%Y-%m-%d)" || true
+          git push
