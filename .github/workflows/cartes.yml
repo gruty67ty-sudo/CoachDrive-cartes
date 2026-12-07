@@ -25,7 +25,7 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y osmium-tool
-          pip install osmium
+          pip install osmium numpy rasterio
 
       - name: Télécharger les données OpenStreetMap (Geofabrik)
         run: |
@@ -56,7 +56,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release view cartes >/dev/null 2>&1 || gh release create cartes --title "Cartes CoachDrive" \
-            --notes "Cartes générées automatiquement chaque mois à partir d'OpenStreetMap. Données © contributeurs OpenStreetMap, licence ODbL."
+            --notes "Cartes générées automatiquement chaque mois à partir d'OpenStreetMap. Données © contributeurs OpenStreetMap, licence ODbL. Relief : Copernicus DEM GLO-30 © DLR e.V. 2010-2014 et © Airbus Defence and Space GmbH 2014-2018, programme Copernicus."
           gh release upload cartes out/* --clobber
 
       - name: Garder la mise à jour mensuelle active
