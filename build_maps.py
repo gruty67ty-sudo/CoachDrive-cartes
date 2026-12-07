@@ -6,8 +6,11 @@ Lit les extraits OpenStreetMap filtrés (routes + panneaux) et produit :
   - un paquet par département : dep_XX.bin (toutes les tuiles de son emprise)
   - manifest.json (liste des paquets, date, emprises)
 
-Le format des tuiles est exactement celui lu par l'appli (Tiles.read, format 2).
+Le format des tuiles est exactement celui lu par l'appli (Tiles.read, format 3) :
+chaque nœud porte son altitude (décimètres), tirée du modèle de relief Copernicus GLO-30.
 Données © contributeurs OpenStreetMap, licence ODbL.
+Relief : Copernicus DEM GLO-30 © DLR e.V. 2010-2014 et © Airbus Defence and Space GmbH 2014-2018,
+fourni dans le cadre du programme Copernicus.
 
 Usage : build_maps.py <dossier_travail> <dossier_sortie>
   dossier_travail doit contenir roads.osm.pbf, bounds.osm.pbf et les *.poly des régions.
@@ -21,11 +24,16 @@ import re
 import struct
 import sys
 import time
+import urllib.error
+import urllib.request
 
+import numpy as np
 import osmium
 
 TILE = 0.05
-FORMAT = 2
+FORMAT = 3
+NO_ELE = -32768  # altitude inconnue
+DEM_URL = "https://copernicus-dem-30m.s3.amazonaws.com/{n}/{n}.tif"
 ROADS = {
     "motorway", "motorway_link", "trunk", "trunk_link", "primary", "primary_link",
     "secondary", "secondary_link", "tertiary", "tertiary_link", "unclassified",
@@ -234,6 +242,168 @@ def inside(lon, lat, polys):
     return False
 
 
+# ---------------------------------------------------------------- relief (altitude des routes)
+
+def dem_name(lat0, lon0):
+    ns = "N" if lat0 >= 0 else "S"
+    ew = "E" if lon0 >= 0 else "W"
+    return f"Copernicus_DSM_COG_10_{ns}{abs(lat0):02d}_00_{ew}{abs(lon0):03d}_00_DEM"
+
+
+def dem_download(lat0, lon0, folder):
+    """Télécharge une dalle de 1° × 1° ; None si elle n'existe pas (pleine mer)."""
+    n = dem_name(lat0, lon0)
+    f = os.path.join(folder, n + ".tif")
+    if os.path.exists(f):
+        return f
+    for attempt in range(3):
+        try:
+            with urllib.request.urlopen(DEM_URL.format(n=n), timeout=120) as r, open(f + ".part", "wb") as o:
+                while True:
+                    chunk = r.read(1 << 20)
+                    if not chunk:
+                        break
+                    o.write(chunk)
+            os.replace(f + ".part", f)
+            return f
+        except urllib.error.HTTPError as e:
+            if e.code in (403, 404):
+                return None
+            time.sleep(5)
+        except Exception:
+            time.sleep(5)
+    print(f"  ! dalle de relief {n} indisponible", flush=True)
+    return None
+
+
+def dem_load(path):
+    """Renvoie (tableau d'altitudes, x0, dx, y0, dy) ; x = longitude, y = latitude du coin haut-gauche."""
+    import rasterio
+    with rasterio.open(path) as ds:
+        arr = ds.read(1).astype(np.float32)
+        nod = ds.nodata
+        t = ds.transform
+    if nod is not None:
+        arr[arr == nod] = np.nan
+    arr[arr < -100] = np.nan
+    return arr, t.c, t.a, t.f, t.e
+
+
+def dem_sample(arr, x0, dx, y0, dy, lats, lons):
+    """
+    Altitude au sol sous chaque point. Le modèle Copernicus est un modèle de surface :
+    arbres et bâtiments le rehaussent. On prend le 30e centile d'une fenêtre 3 × 3
+    (environ 90 m) pour se rapprocher de la chaussée.
+    """
+    h, w = arr.shape
+    col = np.floor((lons - x0) / dx).astype(np.int64)
+    row = np.floor((lats - y0) / dy).astype(np.int64)
+    vals = []
+    for dr in (-1, 0, 1):
+        for dc in (-1, 0, 1):
+            r = np.clip(row + dr, 0, h - 1)
+            c = np.clip(col + dc, 0, w - 1)
+            vals.append(arr[r, c])
+    stack = np.stack(vals, axis=1)
+    with np.errstate(all="ignore"):
+        out = np.nanpercentile(stack, 30, axis=1)
+    return out
+
+
+def _line_at(dd, ee, x):
+    """Valeur en x d'une droite ajustée aux points (dd, ee)."""
+    if len(dd) < 2 or np.ptp(dd) < 1.0:
+        return float(np.mean(ee))
+    m = dd.mean()
+    k = float(np.sum((dd - m) * (ee - ee.mean())) / np.sum((dd - m) ** 2))
+    return float(ee.mean() + k * (x - m))
+
+
+def smooth_way(ele, lats, lons):
+    """
+    Lissage le long de la route : droite ajustée localement (±60 m), en écartant les points
+    nettement au-dessus (arbres, bâtiments), puis pente bornée à 15 %. Une droite locale
+    reste juste aux extrémités du tronçon, là où une moyenne aplatirait la pente.
+    """
+    n = len(ele)
+    if n < 2:
+        return ele
+    kx = math.cos(math.radians(float(lats[0]))) * 111320.0
+    d = np.concatenate([[0.0], np.cumsum(np.hypot(np.diff(lons) * kx, np.diff(lats) * 110574.0))])
+    known = ~np.isnan(ele)
+    if not known.any():
+        return ele
+    if not known.all():
+        ele = np.interp(d, d[known], ele[known])
+    out = np.empty(n)
+    for i in range(n):
+        lo = np.searchsorted(d, d[i] - 60.0)
+        hi = np.searchsorted(d, d[i] + 60.0, side="right")
+        dd = d[lo:hi]; ee = ele[lo:hi]
+        if len(dd) >= 3 and np.ptp(dd) >= 1.0:
+            m = dd.mean()
+            k = float(np.sum((dd - m) * (ee - ee.mean())) / np.sum((dd - m) ** 2))
+            res = ee - (ee.mean() + k * (dd - m))
+            keep = res < 3.0
+            if keep.sum() >= 2:
+                dd = dd[keep]; ee = ee[keep]
+        out[i] = _line_at(dd, ee, d[i])
+    for i in range(1, n):
+        step = d[i] - d[i - 1]
+        if step > 0:
+            out[i] = min(max(out[i], out[i - 1] - 0.15 * step), out[i - 1] + 0.15 * step)
+    return out
+
+
+def add_elevations(ways, work, loader=None):
+    """Ajoute à chaque tronçon la liste des altitudes de ses nœuds (décimètres, int16)."""
+    folder = os.path.join(work, "dem")
+    os.makedirs(folder, exist_ok=True)
+    counts = [len(w[7]) for w in ways]
+    total = sum(counts)
+    lats = np.empty(total); lons = np.empty(total)
+    k = 0
+    for w in ways:
+        for (_, la, lo) in w[7]:
+            lats[k] = la; lons[k] = lo; k += 1
+    ele = np.full(total, np.nan)
+    keys = np.floor(lats).astype(np.int64) * 1000 + (np.floor(lons).astype(np.int64) + 500)
+    order = np.argsort(keys, kind="stable")
+    sk = keys[order]
+    bounds = np.flatnonzero(np.diff(sk)) + 1
+    groups = np.split(order, bounds)
+    for g in groups:
+        lat0 = int(math.floor(lats[g[0]])); lon0 = int(math.floor(lons[g[0]]))
+        if loader is None:
+            f = dem_download(lat0, lon0, folder)
+            if f is None:
+                continue
+            arr, x0, dx, y0, dy = dem_load(f)
+        else:
+            got = loader(lat0, lon0)
+            if got is None:
+                continue
+            arr, x0, dx, y0, dy = got
+        ele[g] = dem_sample(arr, x0, dx, y0, dy, lats[g], lons[g])
+        print(f"  relief {dem_name(lat0, lon0)} : {len(g)} points", flush=True)
+        del arr
+    out = []
+    k = 0
+    missing = 0
+    for w, c in zip(ways, counts):
+        e = ele[k:k + c]
+        la = lats[k:k + c]; lo = lons[k:k + c]
+        k += c
+        if np.isnan(e).all():
+            out.append(w + (None,)); missing += 1
+            continue
+        s = smooth_way(e.copy(), la, lo)
+        dm = np.clip(np.round(s * 10.0), -32000, 32000).astype(np.int64).tolist()
+        out.append(w + (dm,))
+    print(f"  altitudes ajoutées ({missing} tronçons sans relief)", flush=True)
+    return out
+
+
 # ---------------------------------------------------------------- écriture
 
 def tile_bytes(ways, feats, fetched):
@@ -241,12 +411,13 @@ def tile_bytes(ways, feats, fetched):
     b += struct.pack(">iq", FORMAT, fetched)
     b += struct.pack(">i", len(ways))
     used = set()
-    for (wid, cls, name, fwd, bwd, ow, rb, pts) in ways:
+    for (wid, cls, name, fwd, bwd, ow, rb, pts, ele) in ways:
         b += struct.pack(">qb", wid, cls)
         b += java_utf(name[:200])
         b += struct.pack(">hhb?i", fwd, bwd, ow, rb, len(pts))
-        for (nid, la, lo) in pts:
-            b += struct.pack(">qii", nid, int(la * 1e7), int(lo * 1e7))
+        for j, (nid, la, lo) in enumerate(pts):
+            e = NO_ELE if ele is None else int(ele[j])
+            b += struct.pack(">qiih", nid, int(la * 1e7), int(lo * 1e7), e)
             used.add(nid)
     fl = [(nid, feats[nid]) for nid in used if nid in feats]
     b += struct.pack(">i", len(fl))
@@ -264,6 +435,9 @@ def main():
     rh = RoadHandler()
     rh.apply_file(os.path.join(work, "roads.osm.pbf"), locations=True, idx="flex_mem")
     print(f"  {len(rh.ways)} tronçons, {len(rh.feats)} points remarquables", flush=True)
+
+    print("Relief (Copernicus GLO-30)…", flush=True)
+    rh.ways = add_elevations(rh.ways, work)
 
     print("Répartition en tuiles…", flush=True)
     tiles = {}
@@ -301,7 +475,9 @@ def main():
                            ((w, s), (w + TILE, s), (w, s + TILE), (w + TILE, s + TILE)))
         return cache[k]
 
-    manifest = {"version": 1, "generated": now, "source": "© contributeurs OpenStreetMap (ODbL)", "deps": {}}
+    manifest = {"version": 1, "generated": now, "tiles_format": FORMAT,
+                "source": "© contributeurs OpenStreetMap (ODbL) ; relief Copernicus DEM GLO-30 (© DLR e.V., © Airbus DS)",
+                "deps": {}}
     for code, name in sorted(DEPS.items()):
         b = bw.bbox.get(code)
         if not b:
