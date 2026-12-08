@@ -355,24 +355,67 @@ def smooth_way(ele, lats, lons):
     return out
 
 
+DENSE_STEP = 20.0   # échantillonnage du relief le long des routes (m)
+KEEP_DEV = 1.0      # écart d'altitude (m) au-delà duquel un point intermédiaire est gardé
+
+
+def _simplify(d, e, i0, i1, keep):
+    """Douglas-Peucker sur le profil (distance, altitude) entre i0 et i1."""
+    if i1 - i0 < 2:
+        return
+    span = d[i1] - d[i0]
+    if span <= 0:
+        return
+    seg = e[i0] + (e[i1] - e[i0]) * (d[i0 + 1:i1] - d[i0]) / span
+    dev = np.abs(e[i0 + 1:i1] - seg)
+    j = int(np.argmax(dev))
+    if dev[j] > KEEP_DEV:
+        m = i0 + 1 + j
+        keep[m] = True
+        _simplify(d, e, i0, m, keep)
+        _simplify(d, e, m, i1, keep)
+
+
 def add_elevations(ways, work, loader=None):
-    """Ajoute à chaque tronçon la liste des altitudes de ses nœuds (décimètres, int16)."""
+    """
+    Ajoute à chaque tronçon l'altitude de ses nœuds (décimètres, int16).
+    Les routes droites ont peu de nœuds : une bosse entre deux nœuds éloignés serait invisible.
+    On échantillonne donc le relief tous les 20 m, puis on ne garde que les points intermédiaires
+    utiles (ceux qui changent vraiment le profil), ajoutés comme nœuds « virtuels » (identifiant négatif).
+    """
     folder = os.path.join(work, "dem")
     os.makedirs(folder, exist_ok=True)
-    counts = [len(w[7]) for w in ways]
-    total = sum(counts)
-    lats = np.empty(total); lons = np.empty(total)
-    k = 0
+    # 1) Points denses : nœuds d'origine + points tous les 20 m sur les segments longs
+    dense = []   # par tronçon : (lats, lons, orig_index ou -1)
+    total = 0
     for w in ways:
-        for (_, la, lo) in w[7]:
-            lats[k] = la; lons[k] = lo; k += 1
+        pts = w[7]
+        la_l = []; lo_l = []; og = []
+        for i, (_, la, lo) in enumerate(pts):
+            if i > 0:
+                pla, plo = pts[i - 1][1], pts[i - 1][2]
+                kx = math.cos(math.radians(la)) * 111320.0
+                L = math.hypot((lo - plo) * kx, (la - pla) * 110574.0)
+                n = int(L // DENSE_STEP)
+                for k in range(1, n):
+                    f = k / n
+                    la_l.append(pla + (la - pla) * f); lo_l.append(plo + (lo - plo) * f); og.append(-1)
+            la_l.append(la); lo_l.append(lo); og.append(i)
+        dense.append((np.array(la_l), np.array(lo_l), np.array(og)))
+        total += len(la_l)
+    lats = np.concatenate([x[0] for x in dense]) if dense else np.empty(0)
+    lons = np.concatenate([x[1] for x in dense]) if dense else np.empty(0)
+    print(f"  {total} points de relief à échantillonner", flush=True)
+
+    # 2) Échantillonnage du relief, dalle par dalle
     ele = np.full(total, np.nan)
     keys = np.floor(lats).astype(np.int64) * 1000 + (np.floor(lons).astype(np.int64) + 500)
     order = np.argsort(keys, kind="stable")
     sk = keys[order]
     bounds = np.flatnonzero(np.diff(sk)) + 1
-    groups = np.split(order, bounds)
-    for g in groups:
+    for g in np.split(order, bounds):
+        if len(g) == 0:
+            continue
         lat0 = int(math.floor(lats[g[0]])); lon0 = int(math.floor(lons[g[0]]))
         if loader is None:
             f = dem_download(lat0, lon0, folder)
@@ -387,20 +430,41 @@ def add_elevations(ways, work, loader=None):
         ele[g] = dem_sample(arr, x0, dx, y0, dy, lats[g], lons[g])
         print(f"  relief {dem_name(lat0, lon0)} : {len(g)} points", flush=True)
         del arr
+
+    # 3) Lissage le long de chaque tronçon, puis simplification
     out = []
     k = 0
     missing = 0
-    for w, c in zip(ways, counts):
+    added = 0
+    for w, (la, lo, og) in zip(ways, dense):
+        c = len(la)
         e = ele[k:k + c]
-        la = lats[k:k + c]; lo = lons[k:k + c]
         k += c
         if np.isnan(e).all():
             out.append(w + (None,)); missing += 1
             continue
         s = smooth_way(e.copy(), la, lo)
-        dm = np.clip(np.round(s * 10.0), -32000, 32000).astype(np.int64).tolist()
-        out.append(w + (dm,))
-    print(f"  altitudes ajoutées ({missing} tronçons sans relief)", flush=True)
+        kx = math.cos(math.radians(float(la[0]))) * 111320.0
+        d = np.concatenate([[0.0], np.cumsum(np.hypot(np.diff(lo) * kx, np.diff(la) * 110574.0))])
+        keep = og >= 0
+        orig_idx = np.flatnonzero(keep)
+        for a_, b_ in zip(orig_idx[:-1], orig_idx[1:]):
+            _simplify(d, s, int(a_), int(b_), keep)
+        pts = w[7]
+        new_pts = []
+        dm = []
+        vcount = 0
+        for j in np.flatnonzero(keep):
+            if og[j] >= 0:
+                new_pts.append(pts[og[j]])
+            else:
+                vcount += 1
+                # Identifiant virtuel unique, négatif (jamais partagé avec un autre tronçon)
+                new_pts.append((-(w[0] * 100000 + vcount), float(la[j]), float(lo[j])))
+            dm.append(int(np.clip(np.round(s[j] * 10.0), -32000, 32000)))
+        added += vcount
+        out.append(w[:7] + (new_pts, dm))
+    print(f"  altitudes ajoutées ({missing} tronçons sans relief, {added} points intermédiaires gardés)", flush=True)
     return out
 
 
