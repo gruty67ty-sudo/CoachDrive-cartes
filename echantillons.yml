@@ -1,0 +1,46 @@
+name: Échantillons de voix
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  voix:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Récupérer le dépôt
+        uses: actions/checkout@v4
+
+      - name: Installer Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Installer les outils audio
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg espeak-ng
+
+      - name: Voix Piper
+        continue-on-error: true
+        run: |
+          pip install piper-tts==1.2.0
+          python3 voix/echantillons.py piper
+
+      - name: Voix Kokoro
+        continue-on-error: true
+        run: |
+          pip install --extra-index-url https://download.pytorch.org/whl/cpu torch
+          pip install "kokoro>=0.9" soundfile
+          python3 voix/echantillons.py kokoro
+
+      - name: Publier les échantillons
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          ls -la echantillons
+          gh release view echantillons-voix >/dev/null 2>&1 || gh release create echantillons-voix --title "Échantillons de voix" --notes "Échantillons des voix de synthèse libres pour le coach CoachDrive."
+          gh release upload echantillons-voix echantillons/*.mp3 --clobber
