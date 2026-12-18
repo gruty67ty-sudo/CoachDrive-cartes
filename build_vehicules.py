@@ -128,7 +128,7 @@ def add_rows(table, rows, year, label):
         c = {"make": 0, "model": 1, "fuel": 4, "kw": 6, "box": 7}
         rows = [["(sans en-tête)"]] + rows
     print(f"{label} : {len(rows) - 1} lignes, colonnes trouvées {sorted(c)}")
-    print(f"  en-tête : {rows[0][:30]}")
+    print(f"  en-tête : {str(rows[0][:14])[:200]}")
     if not all(k in c for k in ("make", "model", "fuel")):
         print("  [!] colonnes indispensables absentes, fichier ignoré")
         return
@@ -226,6 +226,23 @@ def main(out_path):
         f.write(raw)
     makes = len({r[0] for r in rows})
     print(f"\nTotal : {len(rows)} versions, {makes} marques, {len(raw) // 1024} Ko ({out_path})")
+    # Résumé visible sur la page de l'exécution GitHub
+    import os
+    summ = os.environ.get("GITHUB_STEP_SUMMARY")
+    if summ:
+        years = {}
+        for r in rows:
+            for y in range(r[9], r[10] + 1):
+                years[y] = years.get(y, 0) + 1
+        with open(summ, "a", encoding="utf-8") as f:
+            f.write(f"## Base des modèles\n\n{len(rows)} versions, {makes} marques, {len(raw) // 1024} Ko\n\n")
+            f.write("Versions par année : " + ", ".join(f"{y}: {n}" for y, n in sorted(years.items())) + "\n\n")
+            f.write("Exemples (BMW 318d) :\n\n")
+            for r in [r for r in rows if r[0] == "BMW" and "318D" in (r[1] + " " + r[2]).upper()][:12]:
+                f.write(f"- {r}\n")
+            f.write("\nExemples (Clio) :\n\n")
+            for r in [r for r in rows if "CLIO" in r[1].upper()][:8]:
+                f.write(f"- {r}\n")
     if len(rows) < 1000:
         print("[!] Trop peu de versions : échec")
         sys.exit(1)
