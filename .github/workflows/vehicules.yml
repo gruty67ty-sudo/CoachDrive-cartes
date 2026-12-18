@@ -1,0 +1,35 @@
+name: Préparer la base des modèles de voitures
+
+on:
+  schedule:
+    - cron: "41 4 5 1,4,7,10 *" # chaque trimestre (mise à jour de l'ADEME)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  vehicules:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Récupérer le dépôt
+        uses: actions/checkout@v4
+
+      - name: Installer Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Installer la lecture des fichiers Excel
+        run: pip install xlrd
+
+      - name: Construire la base (données ouvertes ADEME)
+        run: python3 build_vehicules.py vehicules.json.gz
+
+      - name: Publier la base avec les cartes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view cartes >/dev/null 2>&1 || gh release create cartes --title "Cartes CoachDrive" --notes "Données pour CoachDrive."
+          gh release upload cartes vehicules.json.gz --clobber
