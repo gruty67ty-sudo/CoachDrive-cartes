@@ -44,11 +44,11 @@ def norm(s):
 # Noms de colonnes possibles (comparés après normalisation)
 COLS = {
     "make": ["lib mrq doss", "lib mrq", "marque", "mrq utac"],
-    "model": ["lib mod doss", "modele dossier", "libelle modele", "lib mod", "modele"],
+    "model": ["lib mod doss", "modele dossier", "libelle modele", "lib mod", "modele version", "modeles versions", "modele"],
     "version": ["dscom", "designation commerciale", "description commerciale"],
-    "fuel": ["energ", "cod cbr", "carburant", "energie"],
-    "kw": ["puiss max", "puissance maximale kw", "puissance maximale"],
-    "box": ["typ boite nb rapp", "boite de vitesse", "type de boite"],
+    "fuel": ["energ", "cod cbr", "typ cbr", "carburant", "energie"],
+    "kw": ["puiss max", "puissance maximale kw", "puissance maximale", "puissance reelle", "puissance max"],
+    "box": ["typ boite nb rapp", "boite de vitesse", "type de boite", "bv"],
     "gears": ["nombre rapports"],
     "mass": ["masse ordma min", "masse vide euro min kg", "poids a vide", "masse om min"],
     "displ": ["cylindree"],
@@ -123,6 +123,10 @@ def add_rows(table, rows, year, label):
     if not rows:
         return
     c = find_cols(rows[0])
+    if not c and len(rows[0]) >= 8 and fuel_of(rows[0][4]):
+        # Fichier sans ligne d'en-tête (2006) : marque, modèle-version, CNIT, type, carburant, CV, kW, boîte…
+        c = {"make": 0, "model": 1, "fuel": 4, "kw": 6, "box": 7}
+        rows = [["(sans en-tête)"]] + rows
     print(f"{label} : {len(rows) - 1} lignes, colonnes trouvées {sorted(c)}")
     print(f"  en-tête : {rows[0][:30]}")
     if not all(k in c for k in ("make", "model", "fuel")):
