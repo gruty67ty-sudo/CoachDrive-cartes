@@ -1,0 +1,54 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>Confidentialité – CoachDrive</title>
+<style>body{font-family:system-ui,sans-serif;max-width:46rem;margin:0 auto;padding:1rem 16px 3rem;line-height:1.55;color:#1d2a22;background:#fff}
+nav a{margin-right:1rem} h1{font-size:1.6rem} h2{font-size:1.15rem;margin-top:1.6rem} a{color:#1f7a4d}
+@media (prefers-color-scheme:dark){body{color:#e3ebe6;background:#121a15} a{color:#6fd3a0}}</style></head>
+<body><nav><a href="cgu.html">Conditions d&#x27;utilisation</a> <a href="confidentialite.html">Confidentialité</a> <a href="mentions.html">Mentions légales</a> <a href="licences.html">Licences et crédits</a></nav>
+<h1>Politique de confidentialité</h1>
+<p>Version 3 du 27 décembre 2026.</p>
+<h2>En bref</h2>
+<ul>
+<li>Pas de compte, pas de publicité, pas de mesure d&#x27;audience, aucune revente de données.</li>
+<li>Vos données restent sur votre téléphone. L&#x27;éditeur n&#x27;y a pas accès et n&#x27;exploite aucun serveur qui les recevrait.</li>
+<li>Certaines fonctions interrogent des services extérieurs, listés ci-dessous. Elles leur transmettent l&#x27;adresse IP de votre téléphone et, pour certaines, une position approximative.</li>
+</ul>
+<h2>1. Responsable</h2>
+<p>L&#x27;application est éditée par devbat, particulier (devbatapp@gmail.com). L&#x27;éditeur ne reçoit aucune donnée issue de l&#x27;application. Chaque service extérieur cité est responsable des données qu&#x27;il reçoit.</p>
+<h2>2. Données enregistrées sur votre téléphone</h2>
+<ul>
+<li><strong>Localisation</strong> : position GPS, vitesse et altitude pendant les trajets, y compris application fermée ou écran éteint. Elles servent à mesurer les trajets, à annoncer limitations de vitesse, ronds-points et pentes, et à reconnaître vos trajets habituels et les lieux que vous nommez (domicile, travail…).</li>
+<li><strong>Véhicule</strong> : données lues par le boîtier OBD, comme le numéro d&#x27;identification (VIN), le kilométrage, le régime, la vitesse, la consommation, les températures et les codes défaut.</li>
+<li><strong>Votre utilisation</strong> : trajets et notes, pleins et prix payés, dépenses, entretien, pièces jointes (photos de factures…), profils de vos voitures.</li>
+<li><strong>Réglages</strong> : dont l&#x27;adresse de votre serveur Home Assistant et son jeton d&#x27;accès.</li>
+<li><strong>Baromètre</strong> : la pression mesurée par le téléphone ou la montre, utilisée pour calculer la pente.</li>
+<li><strong>Journal technique</strong> : un rapport en cas de plantage, gardé sur le téléphone. Il n&#x27;est envoyé que si vous choisissez de le partager.</li>
+</ul>
+<p>Ces données sont stockées dans l&#x27;espace privé de l&#x27;application, inaccessible aux autres applications. Elles sont conservées jusqu&#x27;à ce que vous les supprimiez (un trajet, un plein, une voiture…) ou que vous désinstalliez l&#x27;application.</p>
+<h2>3. Ce qui sort de votre téléphone</h2>
+<ul>
+<li><strong>Prix des carburants</strong> : pour lister les stations proches, l&#x27;application envoie les coordonnées de votre position au service public data.economie.gouv.fr (ministère de l&#x27;Économie).</li>
+<li><strong>Cartes et base des modèles</strong> : les fichiers sont téléchargés depuis GitHub (GitHub, Inc., groupe Microsoft, États-Unis), qui reçoit l&#x27;adresse IP du téléphone et le nom des zones demandées.</li>
+<li><strong>Données routières à la volée</strong> : quand vous roulez dans une zone non téléchargée, l&#x27;application demande les routes d&#x27;un petit secteur autour de vous aux serveurs publics de l&#x27;API Overpass d&#x27;OpenStreetMap (overpass-api.de, overpass.kumi.systems), gérés par des bénévoles en Allemagne. Votre position approximative leur est ainsi révélée.</li>
+<li><strong>Adresses</strong> : pour afficher l&#x27;adresse de vos lieux habituels, l&#x27;application utilise le service de géocodage d&#x27;Android (fourni en général par Google), qui reçoit les coordonnées de ces lieux.</li>
+<li><strong>Waze et cartes</strong> : quand tu touches « Y aller » ou une station, la destination est transmise à l&#x27;appli Waze (Google) ou à l&#x27;appli de cartes que tu choisis, qui la traitent selon leurs propres règles.</li>
+<li><strong>Home Assistant</strong> : seulement si vous le configurez. Les données de vos voitures (statistiques, données en direct, trajets, entretien, codes défaut) sont envoyées à votre propre serveur, et le cas échéant via Nabu Casa si vous utilisez son accès à distance. Votre position GPS n&#x27;est pas envoyée.</li>
+<li><strong>Montre</strong> : si vous utilisez l&#x27;application pour montre, des informations (pression, consommation, alertes) passent entre le téléphone et la montre par les services Google Play.</li>
+<li><strong>Sauvegarde Android</strong> : si la sauvegarde est activée dans les réglages d&#x27;Android, vos données (jeton Home Assistant compris, mais sans les cartes) sont incluses dans la sauvegarde de votre compte Google, chiffrée lorsque l&#x27;écran est verrouillé par un code. Elles sont aussi reprises lors d&#x27;un transfert vers un nouveau téléphone.</li>
+<li><strong>Export et partage</strong> : quand vous exportez une sauvegarde ou un rapport, c&#x27;est vous qui choisissez le destinataire.</li>
+<li><strong>Synthèse vocale</strong> : les phrases du coach sont lues par le moteur vocal installé sur votre téléphone, selon ses propres règles.</li>
+<li><strong>Google Play</strong> : Google recueille des statistiques d&#x27;installation et des rapports de plantage selon sa propre politique de confidentialité.</li>
+<li><strong>Test fermé</strong> : l&#x27;éditeur connaît l&#x27;adresse e-mail que vous lui avez donnée pour figurer parmi les testeurs, et les messages que vous lui envoyez. Il ne les utilise que pour le test et l&#x27;assistance.</li>
+</ul>
+<p>Certains de ces services (Google, GitHub) peuvent transférer des données vers les États-Unis, avec les garanties qu&#x27;ils mettent en place (cadre de protection des données UE–États-Unis, clauses contractuelles types).</p>
+<h2>4. Fondement</h2>
+<p>Ces traitements servent à faire fonctionner les fonctions que vous choisissez d&#x27;utiliser. La localisation, le Bluetooth et les notifications dépendent d&#x27;autorisations Android, que vous pouvez retirer à tout moment dans les réglages du téléphone ; les fonctions concernées cessent alors de marcher.</p>
+<h2>5. Sécurité</h2>
+<p>Les échanges avec les services cités sont chiffrés (HTTPS). Pour Home Assistant, c&#x27;est le cas si l&#x27;adresse que vous saisissez commence par « https ». Protégez votre téléphone par un code de verrouillage.</p>
+<h2>6. Vos droits</h2>
+<p>Comme vos données sont sur votre téléphone, vous pouvez les consulter, les corriger et les supprimer directement dans l&#x27;application. Désinstaller l&#x27;application efface tout, sauf la sauvegarde éventuelle de votre compte Google, que vous pouvez supprimer depuis ce compte.</p>
+<p>Pour les données que l&#x27;éditeur détient (adresse e-mail de testeur, messages), vous disposez des droits d&#x27;accès, de rectification, d&#x27;effacement, d&#x27;opposition et de limitation : écrivez à devbatapp@gmail.com. Vous pouvez aussi adresser une réclamation à la CNIL (www.cnil.fr).</p>
+<h2>7. Public concerné</h2>
+<p>L&#x27;application s&#x27;adresse aux conducteurs. Elle n&#x27;est pas destinée aux enfants.</p>
+<h2>8. Modifications</h2>
+<p>Toute nouvelle version de cette politique vous sera présentée dans l&#x27;application.</p>
+</body></html>
