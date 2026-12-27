@@ -5,9 +5,9 @@ nav a{margin-right:1rem} h1{font-size:1.6rem} h2{font-size:1.15rem;margin-top:1.
 @media (prefers-color-scheme:dark){body{color:#e3ebe6;background:#121a15} a{color:#6fd3a0}}</style></head>
 <body><nav><a href="cgu.html">Conditions d&#x27;utilisation</a> <a href="confidentialite.html">Confidentialité</a> <a href="mentions.html">Mentions légales</a> <a href="licences.html">Licences et crédits</a></nav>
 <h1>Conditions générales d&#x27;utilisation</h1>
-<p>Version 4 du 27 décembre 2026.</p>
+<p>Version 5 du 27 décembre 2026.</p>
 <h2>1. Objet</h2>
-<p>CoachDrive est une application Android gratuite d&#x27;aide à l&#x27;éco-conduite. Reliée à un boîtier OBD (type ELM327) branché sur la prise diagnostic du véhicule, elle estime la consommation, conseille le conducteur à la voix, enregistre les trajets, les pleins et l&#x27;entretien, lit les codes défaut et peut envoyer ces informations vers un serveur Home Assistant appartenant à l&#x27;utilisateur. Une application compagnon pour montre Wear OS est proposée en option.</p>
+<p>CoachDrive est une application Android gratuite d&#x27;aide à l&#x27;éco-conduite. Elle fonctionne de deux façons, au choix pour chaque véhicule : reliée à un boîtier OBD (type ELM327) branché sur la prise diagnostic du véhicule (mode complet), ou sans boîtier, à partir du GPS du téléphone (mode GPS). Elle estime la consommation, conseille le conducteur à la voix, enregistre les trajets, les pleins et l&#x27;entretien, lit les codes défaut et peut envoyer ces informations vers un serveur Home Assistant appartenant à l&#x27;utilisateur. Une application compagnon pour montre Wear OS est proposée en option.</p>
 <p>Les présentes conditions encadrent l&#x27;utilisation de CoachDrive et de son application pour montre.</p>
 <h2>2. Acceptation</h2>
 <p>L&#x27;utilisation de CoachDrive suppose d&#x27;accepter les présentes conditions et d&#x27;avoir pris connaissance de la politique de confidentialité, ce qui est demandé au premier lancement. Si vous ne les acceptez pas, n&#x27;utilisez pas l&#x27;application et désinstallez-la.</p>
@@ -17,7 +17,7 @@ nav a{margin-right:1rem} h1{font-size:1.6rem} h2{font-size:1.15rem;margin-top:1.
 <p>L&#x27;application est gratuite, sans publicité et sans création de compte. Si des fonctions payantes sont proposées un jour, elles feront l&#x27;objet de conditions générales de vente distinctes, à accepter avant tout achat. Vous serez informé dans l&#x27;application avant tout changement de ce type.</p>
 <h2>5. Matériel et compatibilité</h2>
 <ul>
-<li>CoachDrive nécessite un téléphone Android 10 ou plus récent et un boîtier OBD compatible ELM327 (Bluetooth Low Energy ou Bluetooth classique), non fourni.</li>
+<li>CoachDrive nécessite un téléphone Android 10 ou plus récent. Le mode complet nécessite en plus un boîtier OBD compatible ELM327 (Bluetooth Low Energy ou Bluetooth classique), non fourni. Le mode GPS fonctionne sans boîtier, avec moins de fonctions (pas de rapport conseillé, de régime ni de diagnostic).</li>
 <li>Les informations disponibles varient selon le véhicule, son année et son constructeur. La compatibilité avec un véhicule ou un boîtier donné n&#x27;est pas garantie.</li>
 <li>Un boîtier laissé branché reste alimenté par la batterie du véhicule. Débranchez-le si le véhicule reste longtemps immobilisé.</li>
 <li>CoachDrive envoie au véhicule des demandes de lecture standard. La seule commande qui modifie quelque chose est l&#x27;effacement des codes défaut, que vous déclenchez vous-même : elle éteint le voyant moteur sans réparer la panne et remet à zéro les tests antipollution, ce qui peut faire échouer un contrôle technique passé juste après.</li>
@@ -31,7 +31,7 @@ nav a{margin-right:1rem} h1{font-size:1.6rem} h2{font-size:1.15rem;margin-top:1.
 </ul>
 <h2>7. Nature des informations</h2>
 <ul>
-<li><strong>Consommation, coûts, autonomie, économies et notes</strong> : ce sont des estimations calculées à partir des capteurs du véhicule. Elles peuvent s&#x27;écarter de la réalité ; seul un calcul de plein à plein fait foi.</li>
+<li><strong>Consommation, coûts, autonomie, économies et notes</strong> : ce sont des estimations calculées à partir des capteurs du véhicule ou, en mode GPS, de la vitesse et des caractéristiques du modèle. En mode GPS l&#x27;écart peut être important tant que des pleins complets n&#x27;ont pas permis de recaler l&#x27;estimation. Seul un calcul de plein à plein fait foi.</li>
 <li><strong>Diagnostic</strong> : les libellés et niveaux de gravité des codes défaut sont génériques et indicatifs. Ils ne remplacent pas le diagnostic d&#x27;un professionnel. Si un voyant s&#x27;allume ou si le véhicule se comporte anormalement, consultez un garagiste.</li>
 <li><strong>Entretien</strong> : les rappels reposent sur vos saisies et sur des intervalles généraux. Le carnet d&#x27;entretien du constructeur fait foi.</li>
 <li><strong>Prix des carburants</strong> : ce sont des données publiques déclarées par les stations. Elles peuvent être inexactes ou dater de plusieurs jours.</li>
@@ -42,6 +42,7 @@ nav a{margin-right:1rem} h1{font-size:1.6rem} h2{font-size:1.15rem;margin-top:1.
 <ul>
 <li>L&#x27;envoi vers Home Assistant n&#x27;a lieu que si vous le configurez. Vous êtes responsable de la sécurité de votre serveur et de votre jeton d&#x27;accès : ne le communiquez à personne.</li>
 <li>CoachDrive s&#x27;appuie sur des services tiers (prix des carburants, serveurs OpenStreetMap, GitHub, services Google). Leur disponibilité n&#x27;est pas garantie et leurs propres conditions s&#x27;appliquent.</li>
+<li>Le guide d&#x27;achat d&#x27;un boîtier OBD renvoie vers des pages de vente externes (Amazon). L&#x27;éditeur ne vend rien, n&#x27;est pas responsable de ces offres, et la compatibilité d&#x27;un boîtier avec votre véhicule n&#x27;est pas garantie. Si ces liens deviennent des liens affiliés, l&#x27;application l&#x27;indiquera à côté des liens.</li>
 </ul>
 <h2>9. Responsabilité</h2>
 <p>CoachDrive est développée par un particulier, à titre non professionnel, et fournie en l&#x27;état. Dans les limites permises par la loi, l&#x27;éditeur ne pourra être tenu responsable des dommages résultant de l&#x27;utilisation de l&#x27;application, notamment : perte de données, décision prise sur la base d&#x27;une estimation, panne, décharge de batterie, amende ou sinistre.</p>
