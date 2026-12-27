@@ -56,6 +56,7 @@ COLS = {
     "displ": ["cylindree"],
     # Car Labelling : colonnes propres aux hybrides, quand elles existent
     "hyb": ["hybride", "type hybride", "hybridation", "type d hybridation"],
+    "elec_kw": ["puissance nominale electrique"],
 }
 
 
@@ -109,7 +110,7 @@ def fuel_of(v):
 MILD = re.compile(r"\b(MHEV|MILD|48 ?V|SHVS|SMART ?HYBRID|E ?BOOST|MICRO ?HYBRID|HYBRID ?48)\b")
 
 
-def hybrid_of(raw_fuel, version, hyb_col):
+def hybrid_of(raw_fuel, version, hyb_col, elec_kw=None):
     f = fuel_of(raw_fuel)
     if not f:
         return None
@@ -123,6 +124,9 @@ def hybrid_of(raw_fuel, version, hyb_col):
         elif extra in ("OUI", "O", "OUI NON RECHARGEABLE") and not hybrid:
             hybrid = "hev"
     if hybrid == "hev" and MILD.search(norm(version).upper()):
+        hybrid = "mhev"
+    # Moteur électrique de moins de 25 kW : alterno-démarreur d'une hybride légère (une hybride complète en a 40 à 80)
+    if hybrid == "hev" and elec_kw and 0 < elec_kw <= 25:
         hybrid = "mhev"
     return fuel, hybrid
 
@@ -177,7 +181,8 @@ def add_rows(table, rows, year, label):
         hyb_raw = clean(r[c["hyb"]]) if "hyb" in c else ""
         seen[(raw, hyb_raw)] = seen.get((raw, hyb_raw), 0) + 1
         version0 = clean(r[c["version"]]) if "version" in c else ""
-        fh = hybrid_of(raw, version0 + " " + clean(r[c["model"]]), hyb_raw)
+        ekw = num(r[c["elec_kw"]]) if "elec_kw" in c else None
+        fh = hybrid_of(raw, version0 + " " + clean(r[c["model"]]), hyb_raw, ekw)
         if not fh:
             continue
         fuel, hybrid = fh
