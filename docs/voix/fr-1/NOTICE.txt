@@ -1,0 +1,11 @@
+Voix réaliste de CoachDrive
+
+Modèle : Supertonic 3 (Supertone Inc.), https://huggingface.co/Supertone/supertonic-3
+Licence du modèle : BigScience Open RAIL-M (copie dans LICENSE-OpenRAIL-M.txt).
+Conversion int8 et format pour sherpa-onnx : projet k2-fsa/sherpa-onnx (Apache-2.0),
+archive sherpa-onnx-supertonic-3-tts-int8-2026-05-11. Fichiers non modifiés.
+
+Restrictions d'usage (paragraphe 5 et annexe A de la licence) : le modèle ne doit pas être
+utilisé en violation de la loi, pour nuire, tromper, harceler ou usurper l'identité de
+quelqu'un, ni pour les autres usages interdits listés dans l'annexe A. Dans CoachDrive, il
+sert uniquement à lire à voix haute les conseils de conduite générés par l'application.
