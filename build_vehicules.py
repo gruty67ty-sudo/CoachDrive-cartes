@@ -6,8 +6,10 @@ Base des modèles de voitures pour CoachDrive, à partir des données ouvertes d
   - « ADEME - Car Labelling » (véhicules neufs actuels)
 
 Sortie : vehicules.json.gz
-  {"v": 1, "source": "...", "generated": <ms>, "rows": [[marque, modèle, version, carburant,
-   kW, boîte ("M"/"A"/""), rapports, masse kg, cylindrée cm3, année min, année max], ...]}
+  {"v": 2, "source": "...", "generated": <ms>, "rows": [[marque, modèle, version, carburant,
+   kW, boîte ("M"/"A"/""), rapports, masse kg, cylindrée cm3, année min, année max, hybride], ...]}
+  carburant : essence, diesel, e85, gpl (une hybride garde le carburant de son moteur thermique)
+  hybride (v2) : "" (non), "mhev" (légère 48 V), "hev" (non rechargeable), "phev" (rechargeable)
 """
 import csv
 import gzip
@@ -52,6 +54,8 @@ COLS = {
     "gears": ["nombre rapports"],
     "mass": ["masse ordma min", "masse vide euro min kg", "poids a vide", "masse om min"],
     "displ": ["cylindree"],
+    # Car Labelling : colonnes propres aux hybrides, quand elles existent
+    "hyb": ["hybride", "type hybride", "hybridation", "type d hybridation"],
 }
 
 
@@ -72,23 +76,55 @@ def find_cols(header):
 
 
 def fuel_of(v):
+    """(carburant, hybride) d'après le code ou le libellé d'énergie de l'ADEME, ou None (électrique, GNV…)."""
     s = norm(v).upper()
     if not s or "ELECTRIC" == s or s in ("EL", "ELECTRIQUE"):
         return None
-    if "SUPERETH" in s or s in ("FE", "E85") or "ETHANOL" in s:
-        return "e85"
-    if "GPL" in s or "G P L" in s or s.startswith("GP") or s.endswith(" GP"):
-        return "gpl"
     if s in ("GN", "GNV") or "GAZ NAT" in s or "GNV" in s:
         return None
-    if "ELEC" in s or "HYBR" in s or s in ("EH", "EE", "GH", "GL"):
-        # Hybride gazole : calculé comme un diesel ; hybride essence : à part
-        return "diesel" if ("GAZ" in s or s in ("GH", "GL")) else "hybride"
-    if s.startswith("GO") or "GAZOLE" in s or "DIESEL" in s:
-        return "diesel"
-    if s.startswith("ES") or "ESSENCE" in s:
-        return "essence"
+    hybrid = ""
+    if "ELEC" in s or "HYBR" in s or s in ("EH", "EE", "GH", "GL", "NH", "NE"):
+        # Codes de la carte grise : EH/GH = hybride non rechargeable, EE/GL = rechargeable (essence / gazole).
+        # Libellés Car Labelling : « ESS+ELEC HNR » (non rechargeable), « ESS+ELEC HR » (rechargeable)…
+        words = s.split()
+        rech = s in ("EE", "GL") or "HR" in words or ("RECHARGEABLE" in s and "NON RECHARGEABLE" not in s) \
+            or "PLUG" in s or "PHEV" in s
+        if "HNR" in words or "NON RECHARGEABLE" in s:
+            rech = False
+        hybrid = "phev" if rech else "hev"
+        if "LEGER" in s or "MILD" in s or "MICRO" in s:
+            hybrid = "mhev"
+    if "SUPERETH" in s or s in ("FE", "E85") or "ETHANOL" in s:
+        return "e85", hybrid
+    if "GPL" in s or "G P L" in s or s.startswith("GP") or s.endswith(" GP"):
+        return "gpl", hybrid
+    if s in ("GH", "GL") or s.startswith("GO") or "GAZOLE" in s or "DIESEL" in s or s.startswith("GAZ"):
+        return "diesel", hybrid
+    if hybrid or s.startswith("ES") or "ESSENCE" in s:
+        return "essence", hybrid
     return None
+
+
+# Hybride non rechargeable qui est en fait une hybride légère (48 V, alterno-démarreur)
+MILD = re.compile(r"\b(MHEV|MILD|48 ?V|SHVS|SMART ?HYBRID|E ?BOOST|MICRO ?HYBRID|HYBRID ?48)\b")
+
+
+def hybrid_of(raw_fuel, version, hyb_col):
+    f = fuel_of(raw_fuel)
+    if not f:
+        return None
+    fuel, hybrid = f
+    extra = norm(hyb_col).upper()
+    if extra:
+        if "LEGER" in extra or "MILD" in extra or "MICRO" in extra:
+            hybrid = "mhev"
+        elif "RECHARGEABLE" in extra and "NON" not in extra:
+            hybrid = "phev"
+        elif extra in ("OUI", "O", "OUI NON RECHARGEABLE") and not hybrid:
+            hybrid = "hev"
+    if hybrid == "hev" and MILD.search(norm(version).upper()):
+        hybrid = "mhev"
+    return fuel, hybrid
 
 
 def num(v):
@@ -128,17 +164,23 @@ def add_rows(table, rows, year, label):
         c = {"make": 0, "model": 1, "fuel": 4, "kw": 6, "box": 7}
         rows = [["(sans en-tête)"]] + rows
     print(f"{label} : {len(rows) - 1} lignes, colonnes trouvées {sorted(c)}")
-    print(f"  en-tête : {str(rows[0][:14])[:200]}")
+    print(f"  en-tête : {str(rows[0][:40])[:900]}")
     if not all(k in c for k in ("make", "model", "fuel")):
         print("  [!] colonnes indispensables absentes, fichier ignoré")
         return
     n = 0
+    seen = {}
     for r in rows[1:]:
         if len(r) <= max(c.values()):
             continue
-        fuel = fuel_of(r[c["fuel"]])
-        if not fuel:
+        raw = clean(r[c["fuel"]]).upper()
+        hyb_raw = clean(r[c["hyb"]]) if "hyb" in c else ""
+        seen[(raw, hyb_raw)] = seen.get((raw, hyb_raw), 0) + 1
+        version0 = clean(r[c["version"]]) if "version" in c else ""
+        fh = hybrid_of(raw, version0 + " " + clean(r[c["model"]]), hyb_raw)
+        if not fh:
             continue
+        fuel, hybrid = fh
         make = clean(r[c["make"]]).upper().replace("B.M.W.", "BMW")
         model = clean(r[c["model"]])
         if not make or not model:
@@ -148,11 +190,11 @@ def add_rows(table, rows, year, label):
         kind, gears = box_of(r, c)
         mass = num(r[c["mass"]]) if "mass" in c else None
         displ = num(r[c["displ"]]) if "displ" in c else None
-        key = (make, model.upper(), version.upper(), fuel, round(kw or 0), kind)
+        key = (make, model.upper(), version.upper(), fuel, round(kw or 0), kind, hybrid)
         e = table.get(key)
         if e is None:
             table[key] = [make, model, version, fuel, round(kw or 0), kind, gears,
-                          round(mass or 0), round(displ or 0), year, year]
+                          round(mass or 0), round(displ or 0), year, year, hybrid]
         else:
             e[9] = min(e[9], year); e[10] = max(e[10], year)
             if not e[6] and gears: e[6] = gears
@@ -160,6 +202,9 @@ def add_rows(table, rows, year, label):
             if not e[8] and displ: e[8] = round(displ)
         n += 1
     print(f"  {n} lignes retenues")
+    # Énergies rencontrées (contrôle du classement des hybrides)
+    for (raw, hyb), k in sorted(seen.items(), key=lambda x: -x[1])[:25]:
+        print(f"    énergie {raw!r}" + (f" / hybride {hyb!r}" if hyb else "") + f" : {k} → {hybrid_of(raw, '', hyb)}")
 
 
 def read_csv_bytes(b):
@@ -216,7 +261,7 @@ def main(out_path):
 
     rows = sorted(table.values(), key=lambda e: (e[0], e[1].upper(), e[2].upper()))
     data = {
-        "v": 1,
+        "v": 2,
         "source": "ADEME – données ouvertes (Licence Ouverte 2.0) : véhicules commercialisés en France 2006-2015 et Car Labelling",
         "generated": int(time.time() * 1000),
         "rows": rows,
@@ -243,6 +288,15 @@ def main(out_path):
             f.write("\nExemples (Clio) :\n\n")
             for r in [r for r in rows if "CLIO" in r[1].upper()][:8]:
                 f.write(f"- {r}\n")
+            hy = {}
+            for r in rows:
+                hy[r[11]] = hy.get(r[11], 0) + 1
+            f.write("\nHybrides : " + ", ".join(f"{k or 'aucune'}: {n}" for k, n in sorted(hy.items())) + "\n\n")
+            for label, test in [("Toyota Yaris hybride", lambda r: r[0] == "TOYOTA" and "YARIS" in r[1].upper() and r[11]),
+                                ("Rechargeables", lambda r: r[11] == "phev"), ("Légères", lambda r: r[11] == "mhev")]:
+                f.write(f"\n{label} :\n\n")
+                for r in [r for r in rows if test(r)][-8:]:
+                    f.write(f"- {r}\n")
     if len(rows) < 1000:
         print("[!] Trop peu de versions : échec")
         sys.exit(1)
