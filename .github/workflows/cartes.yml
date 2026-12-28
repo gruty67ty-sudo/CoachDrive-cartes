@@ -43,6 +43,7 @@ jobs:
             w/highway=motorway,motorway_link,trunk,trunk_link,primary,primary_link,secondary,secondary_link,tertiary,tertiary_link,unclassified,residential,living_street \
             n/highway=traffic_signals,stop,give_way,mini_roundabout \
             n/traffic_sign \
+            n/traffic_calming \
             -o work/roads.osm.pbf
           osmium tags-filter work/all.osm.pbf r/boundary=administrative -o work/bounds.osm.pbf
           rm work/all.osm.pbf work/pays-de-la-loire.osm.pbf work/bretagne.osm.pbf work/basse-normandie.osm.pbf work/haute-normandie.osm.pbf

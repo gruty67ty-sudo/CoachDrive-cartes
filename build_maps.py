@@ -130,6 +130,19 @@ class RoadHandler(osmium.SimpleHandler):
             typ = 4
         elif "FR:AB1" in ts:
             typ = 5
+        else:
+            # Ralentisseurs : 6 dos-d'âne, 7 plateau, 8 coussin berlinois, 9 chicane, 10 autre
+            tc = t.get("traffic_calming") or ""
+            if tc in ("bump", "hump", "mini_bumps", "speed_bump", "speed_hump"):
+                typ = 6
+            elif tc == "table":
+                typ = 7
+            elif tc == "cushion":
+                typ = 8
+            elif tc == "chicane":
+                typ = 9
+            elif tc and tc not in ("no", "rumble_strip", "island", "choker", "painted_table"):
+                typ = 10
         if typ:
             d = t.get("direction") or t.get("traffic_signals:direction")
             self.feats[n.id] = (typ, 1 if d == "forward" else -1 if d == "backward" else 0)
