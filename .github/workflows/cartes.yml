@@ -34,7 +34,7 @@ jobs:
     timeout-minutes: 300
     strategy:
       fail-fast: false
-      max-parallel: 20
+      max-parallel: 6
       matrix:
         job: ${{ fromJson(needs.liste.outputs.jobs) }}
     steps:
@@ -58,8 +58,8 @@ jobs:
           i=0
           for src in $(jq -r --arg j "${{ matrix.job }}" '.[] | select(.job == $j) | .src[]' regions.json); do
             i=$((i+1))
-            curl -fsSL --retry 3 -o "work/src$i.osm.pbf" "https://download.geofabrik.de/$src-latest.osm.pbf"
-            curl -fsSL --retry 3 -o "work/src$i.poly" "https://download.geofabrik.de/$src.poly"
+            curl -fsSL --retry 6 --retry-all-errors --retry-delay 30 -o "work/src$i.osm.pbf" "https://download.geofabrik.de/$src-latest.osm.pbf"
+            curl -fsSL --retry 6 --retry-all-errors --retry-delay 30 -o "work/src$i.poly" "https://download.geofabrik.de/$src.poly"
           done
           ls -lh work
 
