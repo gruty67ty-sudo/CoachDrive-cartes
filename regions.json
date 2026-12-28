@@ -1,0 +1,969 @@
+[
+ {
+  "job": "fr-alsace",
+  "src": [
+   "europe/france/alsace"
+  ],
+  "mode": "fr",
+  "country": "fr",
+  "deps": {
+   "67": "Bas-Rhin",
+   "68": "Haut-Rhin"
+  }
+ },
+ {
+  "job": "fr-aquitaine",
+  "src": [
+   "europe/france/aquitaine"
+  ],
+  "mode": "fr",
+  "country": "fr",
+  "deps": {
+   "24": "Dordogne",
+   "33": "Gironde",
+   "40": "Landes",
+   "47": "Lot-et-Garonne",
+   "64": "Pyrénées-Atlantiques"
+  }
+ },
+ {
+  "job": "fr-auvergne",
+  "src": [
+   "europe/france/auvergne"
+  ],
+  "mode": "fr",
+  "country": "fr",
+  "deps": {
+   "03": "Allier",
+   "15": "Cantal",
+   "43": "Haute-Loire",
+   "63": "Puy-de-Dôme"
+  }
+ },
+ {
+  "job": "fr-basse-normandie",
+  "src": [
+   "europe/france/basse-normandie"
+  ],
+  "mode": "fr",
+  "country": "fr",
+  "deps": {
+   "14": "Calvados",
+   "50": "Manche",
+   "61": "Orne"
+  }
+ },
+ {
+  "job": "fr-bourgogne",
+  "src": [
+   "europe/france/bourgogne"
+  ],
+  "mode": "fr",
+  "country": "fr",
+  "deps": {
+   "21": "Côte-d'Or",
+   "58": "Nièvre",
+   "71": "Saône-et-Loire",
+   "89": "Yonne"
+  }
+ },
+ {
+  "job": "fr-bretagne",
+  "src": [
+   "europe/france/bretagne"
+  ],
+  "mode": "fr",
+  "country": "fr",
+  "deps": {
+   "22": "Côtes-d'Armor",
+   "29": "Finistère",
+   "35": "Ille-et-Vilaine",
+   "56": "Morbihan"
+  }
+ },
+ {
+  "job": "fr-centre",
+  "src": [
+   "europe/france/centre"
+  ],
+  "mode": "fr",
+  "country": "fr",
+  "deps": {
+   "18": "Cher",
+   "28": "Eure-et-Loir",
+   "36": "Indre",
+   "37": "Indre-et-Loire",
+   "41": "Loir-et-Cher",
+   "45": "Loiret"
+  }
+ },
+ {
+  "job": "fr-champagne-ardenne",
+  "src": [
+   "europe/france/champagne-ardenne"
+  ],
+  "mode": "fr",
+  "country": "fr",
+  "deps": {
+   "08": "Ardennes",
+   "10": "Aube",
+   "51": "Marne",
+   "52": "Haute-Marne"
+  }
+ },
+ {
+  "job": "fr-corse",
+  "src": [
+   "europe/france/corse"
+  ],
+  "mode": "fr",
+  "country": "fr",
+  "deps": {
+   "2A": "Corse-du-Sud",
+   "2B": "Haute-Corse"
+  }
+ },
+ {
+  "job": "fr-franche-comte",
+  "src": [
+   "europe/france/franche-comte"
+  ],
+  "mode": "fr",
+  "country": "fr",
+  "deps": {
+   "25": "Doubs",
+   "39": "Jura",
+   "70": "Haute-Saône",
+   "90": "Territoire de Belfort"
+  }
+ },
+ {
+  "job": "fr-haute-normandie",
+  "src": [
+   "europe/france/haute-normandie"
+  ],
+  "mode": "fr",
+  "country": "fr",
+  "deps": {
+   "27": "Eure",
+   "76": "Seine-Maritime"
+  }
+ },
+ {
+  "job": "fr-ile-de-france",
+  "src": [
+   "europe/france/ile-de-france"
+  ],
+  "mode": "fr",
+  "country": "fr",
+  "deps": {
+   "75": "Paris",
+   "77": "Seine-et-Marne",
+   "78": "Yvelines",
+   "91": "Essonne",
+   "92": "Hauts-de-Seine",
+   "93": "Seine-Saint-Denis",
+   "94": "Val-de-Marne",
+   "95": "Val-d'Oise"
+  }
+ },
+ {
+  "job": "fr-languedoc-roussillon",
+  "src": [
+   "europe/france/languedoc-roussillon"
+  ],
+  "mode": "fr",
+  "country": "fr",
+  "deps": {
+   "11": "Aude",
+   "30": "Gard",
+   "34": "Hérault",
+   "48": "Lozère",
+   "66": "Pyrénées-Orientales"
+  }
+ },
+ {
+  "job": "fr-limousin",
+  "src": [
+   "europe/france/limousin"
+  ],
+  "mode": "fr",
+  "country": "fr",
+  "deps": {
+   "19": "Corrèze",
+   "23": "Creuse",
+   "87": "Haute-Vienne"
+  }
+ },
+ {
+  "job": "fr-lorraine",
+  "src": [
+   "europe/france/lorraine"
+  ],
+  "mode": "fr",
+  "country": "fr",
+  "deps": {
+   "54": "Meurthe-et-Moselle",
+   "55": "Meuse",
+   "57": "Moselle",
+   "88": "Vosges"
+  }
+ },
+ {
+  "job": "fr-midi-pyrenees",
+  "src": [
+   "europe/france/midi-pyrenees"
+  ],
+  "mode": "fr",
+  "country": "fr",
+  "deps": {
+   "09": "Ariège",
+   "12": "Aveyron",
+   "31": "Haute-Garonne",
+   "32": "Gers",
+   "46": "Lot",
+   "65": "Hautes-Pyrénées",
+   "81": "Tarn",
+   "82": "Tarn-et-Garonne"
+  }
+ },
+ {
+  "job": "fr-nord-pas-de-calais",
+  "src": [
+   "europe/france/nord-pas-de-calais"
+  ],
+  "mode": "fr",
+  "country": "fr",
+  "deps": {
+   "59": "Nord",
+   "62": "Pas-de-Calais"
+  }
+ },
+ {
+  "job": "fr-pays-de-la-loire",
+  "src": [
+   "europe/france/pays-de-la-loire"
+  ],
+  "mode": "fr",
+  "country": "fr",
+  "deps": {
+   "44": "Loire-Atlantique",
+   "49": "Maine-et-Loire",
+   "53": "Mayenne",
+   "72": "Sarthe",
+   "85": "Vendée"
+  }
+ },
+ {
+  "job": "fr-picardie",
+  "src": [
+   "europe/france/picardie"
+  ],
+  "mode": "fr",
+  "country": "fr",
+  "deps": {
+   "02": "Aisne",
+   "60": "Oise",
+   "80": "Somme"
+  }
+ },
+ {
+  "job": "fr-poitou-charentes",
+  "src": [
+   "europe/france/poitou-charentes"
+  ],
+  "mode": "fr",
+  "country": "fr",
+  "deps": {
+   "16": "Charente",
+   "17": "Charente-Maritime",
+   "79": "Deux-Sèvres",
+   "86": "Vienne"
+  }
+ },
+ {
+  "job": "fr-provence-alpes-cote-d-azur",
+  "src": [
+   "europe/france/provence-alpes-cote-d-azur"
+  ],
+  "mode": "fr",
+  "country": "fr",
+  "deps": {
+   "04": "Alpes-de-Haute-Provence",
+   "05": "Hautes-Alpes",
+   "06": "Alpes-Maritimes",
+   "13": "Bouches-du-Rhône",
+   "83": "Var",
+   "84": "Vaucluse"
+  }
+ },
+ {
+  "job": "fr-rhone-alpes",
+  "src": [
+   "europe/france/rhone-alpes"
+  ],
+  "mode": "fr",
+  "country": "fr",
+  "deps": {
+   "01": "Ain",
+   "07": "Ardèche",
+   "26": "Drôme",
+   "38": "Isère",
+   "42": "Loire",
+   "69": "Rhône",
+   "73": "Savoie",
+   "74": "Haute-Savoie"
+  }
+ },
+ {
+  "job": "dom-guadeloupe",
+  "src": [
+   "europe/france/guadeloupe"
+  ],
+  "mode": "zone",
+  "code": "971",
+  "name": "Guadeloupe",
+  "country": "fr"
+ },
+ {
+  "job": "dom-martinique",
+  "src": [
+   "europe/france/martinique"
+  ],
+  "mode": "zone",
+  "code": "972",
+  "name": "Martinique",
+  "country": "fr"
+ },
+ {
+  "job": "dom-guyane",
+  "src": [
+   "europe/france/guyane"
+  ],
+  "mode": "zone",
+  "code": "973",
+  "name": "Guyane",
+  "country": "fr"
+ },
+ {
+  "job": "dom-reunion",
+  "src": [
+   "europe/france/reunion"
+  ],
+  "mode": "zone",
+  "code": "974",
+  "name": "La Réunion",
+  "country": "fr"
+ },
+ {
+  "job": "dom-mayotte",
+  "src": [
+   "europe/france/mayotte"
+  ],
+  "mode": "zone",
+  "code": "976",
+  "name": "Mayotte",
+  "country": "fr"
+ },
+ {
+  "job": "com-nc",
+  "src": [
+   "australia-oceania/new-caledonia"
+  ],
+  "mode": "zone",
+  "code": "988",
+  "name": "Nouvelle-Calédonie",
+  "country": "fr"
+ },
+ {
+  "job": "com-pf",
+  "src": [
+   "australia-oceania/polynesie-francaise"
+  ],
+  "mode": "zone",
+  "code": "987",
+  "name": "Polynésie française",
+  "country": "fr"
+ },
+ {
+  "job": "com-wf",
+  "src": [
+   "australia-oceania/wallis-et-futuna"
+  ],
+  "mode": "zone",
+  "code": "986",
+  "name": "Wallis-et-Futuna",
+  "country": "fr"
+ },
+ {
+  "job": "be",
+  "src": [
+   "europe/belgium"
+  ],
+  "mode": "zone",
+  "code": "BE",
+  "name": "Belgique",
+  "country": "be"
+ },
+ {
+  "job": "lu",
+  "src": [
+   "europe/luxembourg"
+  ],
+  "mode": "zone",
+  "code": "LU",
+  "name": "Luxembourg",
+  "country": "lu"
+ },
+ {
+  "job": "ch",
+  "src": [
+   "europe/switzerland"
+  ],
+  "mode": "zone",
+  "code": "CH",
+  "name": "Suisse",
+  "country": "ch"
+ },
+ {
+  "job": "mc",
+  "src": [
+   "europe/monaco"
+  ],
+  "mode": "zone",
+  "code": "MC",
+  "name": "Monaco",
+  "country": "mc"
+ },
+ {
+  "job": "ad",
+  "src": [
+   "europe/andorra"
+  ],
+  "mode": "zone",
+  "code": "AD",
+  "name": "Andorre",
+  "country": "ad"
+ },
+ {
+  "job": "de-de-bw-fr",
+  "src": [
+   "europe/germany/baden-wuerttemberg/freiburg-regbez"
+  ],
+  "mode": "zone",
+  "code": "DE-BW-FR",
+  "name": "Bade-Wurtemberg · Fribourg",
+  "country": "de"
+ },
+ {
+  "job": "de-de-bw-ka",
+  "src": [
+   "europe/germany/baden-wuerttemberg/karlsruhe-regbez"
+  ],
+  "mode": "zone",
+  "code": "DE-BW-KA",
+  "name": "Bade-Wurtemberg · Karlsruhe",
+  "country": "de"
+ },
+ {
+  "job": "de-de-bw-s",
+  "src": [
+   "europe/germany/baden-wuerttemberg/stuttgart-regbez"
+  ],
+  "mode": "zone",
+  "code": "DE-BW-S",
+  "name": "Bade-Wurtemberg · Stuttgart",
+  "country": "de"
+ },
+ {
+  "job": "de-de-bw-tu",
+  "src": [
+   "europe/germany/baden-wuerttemberg/tuebingen-regbez"
+  ],
+  "mode": "zone",
+  "code": "DE-BW-TU",
+  "name": "Bade-Wurtemberg · Tübingen",
+  "country": "de"
+ },
+ {
+  "job": "de-de-by-mf",
+  "src": [
+   "europe/germany/bayern/mittelfranken"
+  ],
+  "mode": "zone",
+  "code": "DE-BY-MF",
+  "name": "Bavière · Moyenne-Franconie",
+  "country": "de"
+ },
+ {
+  "job": "de-de-by-nb",
+  "src": [
+   "europe/germany/bayern/niederbayern"
+  ],
+  "mode": "zone",
+  "code": "DE-BY-NB",
+  "name": "Bavière · Basse-Bavière",
+  "country": "de"
+ },
+ {
+  "job": "de-de-by-ob",
+  "src": [
+   "europe/germany/bayern/oberbayern"
+  ],
+  "mode": "zone",
+  "code": "DE-BY-OB",
+  "name": "Bavière · Haute-Bavière",
+  "country": "de"
+ },
+ {
+  "job": "de-de-by-of",
+  "src": [
+   "europe/germany/bayern/oberfranken"
+  ],
+  "mode": "zone",
+  "code": "DE-BY-OF",
+  "name": "Bavière · Haute-Franconie",
+  "country": "de"
+ },
+ {
+  "job": "de-de-by-op",
+  "src": [
+   "europe/germany/bayern/oberpfalz"
+  ],
+  "mode": "zone",
+  "code": "DE-BY-OP",
+  "name": "Bavière · Haut-Palatinat",
+  "country": "de"
+ },
+ {
+  "job": "de-de-by-sw",
+  "src": [
+   "europe/germany/bayern/schwaben"
+  ],
+  "mode": "zone",
+  "code": "DE-BY-SW",
+  "name": "Bavière · Souabe",
+  "country": "de"
+ },
+ {
+  "job": "de-de-by-uf",
+  "src": [
+   "europe/germany/bayern/unterfranken"
+  ],
+  "mode": "zone",
+  "code": "DE-BY-UF",
+  "name": "Bavière · Basse-Franconie",
+  "country": "de"
+ },
+ {
+  "job": "de-de-be",
+  "src": [
+   "europe/germany/berlin"
+  ],
+  "mode": "zone",
+  "code": "DE-BE",
+  "name": "Berlin",
+  "country": "de"
+ },
+ {
+  "job": "de-de-bb",
+  "src": [
+   "europe/germany/brandenburg"
+  ],
+  "mode": "zone",
+  "code": "DE-BB",
+  "name": "Brandebourg",
+  "country": "de"
+ },
+ {
+  "job": "de-de-hb",
+  "src": [
+   "europe/germany/bremen"
+  ],
+  "mode": "zone",
+  "code": "DE-HB",
+  "name": "Brême",
+  "country": "de"
+ },
+ {
+  "job": "de-de-hh",
+  "src": [
+   "europe/germany/hamburg"
+  ],
+  "mode": "zone",
+  "code": "DE-HH",
+  "name": "Hambourg",
+  "country": "de"
+ },
+ {
+  "job": "de-de-he",
+  "src": [
+   "europe/germany/hessen"
+  ],
+  "mode": "zone",
+  "code": "DE-HE",
+  "name": "Hesse",
+  "country": "de"
+ },
+ {
+  "job": "de-de-mv",
+  "src": [
+   "europe/germany/mecklenburg-vorpommern"
+  ],
+  "mode": "zone",
+  "code": "DE-MV",
+  "name": "Mecklembourg-Poméranie",
+  "country": "de"
+ },
+ {
+  "job": "de-de-ni",
+  "src": [
+   "europe/germany/niedersachsen"
+  ],
+  "mode": "zone",
+  "code": "DE-NI",
+  "name": "Basse-Saxe",
+  "country": "de"
+ },
+ {
+  "job": "de-de-nw-ar",
+  "src": [
+   "europe/germany/nordrhein-westfalen/arnsberg-regbez"
+  ],
+  "mode": "zone",
+  "code": "DE-NW-AR",
+  "name": "Rhénanie-du-Nord · Arnsberg",
+  "country": "de"
+ },
+ {
+  "job": "de-de-nw-dt",
+  "src": [
+   "europe/germany/nordrhein-westfalen/detmold-regbez"
+  ],
+  "mode": "zone",
+  "code": "DE-NW-DT",
+  "name": "Rhénanie-du-Nord · Detmold",
+  "country": "de"
+ },
+ {
+  "job": "de-de-nw-d",
+  "src": [
+   "europe/germany/nordrhein-westfalen/duesseldorf-regbez"
+  ],
+  "mode": "zone",
+  "code": "DE-NW-D",
+  "name": "Rhénanie-du-Nord · Düsseldorf",
+  "country": "de"
+ },
+ {
+  "job": "de-de-nw-k",
+  "src": [
+   "europe/germany/nordrhein-westfalen/koeln-regbez"
+  ],
+  "mode": "zone",
+  "code": "DE-NW-K",
+  "name": "Rhénanie-du-Nord · Cologne",
+  "country": "de"
+ },
+ {
+  "job": "de-de-nw-ms",
+  "src": [
+   "europe/germany/nordrhein-westfalen/muenster-regbez"
+  ],
+  "mode": "zone",
+  "code": "DE-NW-MS",
+  "name": "Rhénanie-du-Nord · Münster",
+  "country": "de"
+ },
+ {
+  "job": "de-de-rp",
+  "src": [
+   "europe/germany/rheinland-pfalz"
+  ],
+  "mode": "zone",
+  "code": "DE-RP",
+  "name": "Rhénanie-Palatinat",
+  "country": "de"
+ },
+ {
+  "job": "de-de-sl",
+  "src": [
+   "europe/germany/saarland"
+  ],
+  "mode": "zone",
+  "code": "DE-SL",
+  "name": "Sarre",
+  "country": "de"
+ },
+ {
+  "job": "de-de-sn",
+  "src": [
+   "europe/germany/sachsen"
+  ],
+  "mode": "zone",
+  "code": "DE-SN",
+  "name": "Saxe",
+  "country": "de"
+ },
+ {
+  "job": "de-de-st",
+  "src": [
+   "europe/germany/sachsen-anhalt"
+  ],
+  "mode": "zone",
+  "code": "DE-ST",
+  "name": "Saxe-Anhalt",
+  "country": "de"
+ },
+ {
+  "job": "de-de-sh",
+  "src": [
+   "europe/germany/schleswig-holstein"
+  ],
+  "mode": "zone",
+  "code": "DE-SH",
+  "name": "Schleswig-Holstein",
+  "country": "de"
+ },
+ {
+  "job": "de-de-th",
+  "src": [
+   "europe/germany/thueringen"
+  ],
+  "mode": "zone",
+  "code": "DE-TH",
+  "name": "Thuringe",
+  "country": "de"
+ },
+ {
+  "job": "it-nord-ovest",
+  "src": [
+   "europe/italy/nord-ovest"
+  ],
+  "mode": "zone",
+  "code": "IT-NO",
+  "name": "Italie du Nord-Ouest",
+  "country": "it"
+ },
+ {
+  "job": "it-nord-est",
+  "src": [
+   "europe/italy/nord-est"
+  ],
+  "mode": "zone",
+  "code": "IT-NE",
+  "name": "Italie du Nord-Est",
+  "country": "it"
+ },
+ {
+  "job": "it-centro",
+  "src": [
+   "europe/italy/centro"
+  ],
+  "mode": "zone",
+  "code": "IT-C",
+  "name": "Italie centrale",
+  "country": "it"
+ },
+ {
+  "job": "it-sud",
+  "src": [
+   "europe/italy/sud"
+  ],
+  "mode": "zone",
+  "code": "IT-S",
+  "name": "Italie du Sud",
+  "country": "it"
+ },
+ {
+  "job": "it-isole",
+  "src": [
+   "europe/italy/isole"
+  ],
+  "mode": "zone",
+  "code": "IT-I",
+  "name": "Sicile et Sardaigne",
+  "country": "it"
+ },
+ {
+  "job": "es-es-an",
+  "src": [
+   "europe/spain/andalucia"
+  ],
+  "mode": "zone",
+  "code": "ES-AN",
+  "name": "Andalousie",
+  "country": "es"
+ },
+ {
+  "job": "es-es-ar",
+  "src": [
+   "europe/spain/aragon"
+  ],
+  "mode": "zone",
+  "code": "ES-AR",
+  "name": "Aragon",
+  "country": "es"
+ },
+ {
+  "job": "es-es-as",
+  "src": [
+   "europe/spain/asturias"
+  ],
+  "mode": "zone",
+  "code": "ES-AS",
+  "name": "Asturies",
+  "country": "es"
+ },
+ {
+  "job": "es-es-cb",
+  "src": [
+   "europe/spain/cantabria"
+  ],
+  "mode": "zone",
+  "code": "ES-CB",
+  "name": "Cantabrie",
+  "country": "es"
+ },
+ {
+  "job": "es-es-cl",
+  "src": [
+   "europe/spain/castilla-y-leon"
+  ],
+  "mode": "zone",
+  "code": "ES-CL",
+  "name": "Castille-et-León",
+  "country": "es"
+ },
+ {
+  "job": "es-es-cm",
+  "src": [
+   "europe/spain/castilla-la-mancha"
+  ],
+  "mode": "zone",
+  "code": "ES-CM",
+  "name": "Castille-La Manche",
+  "country": "es"
+ },
+ {
+  "job": "es-es-ct",
+  "src": [
+   "europe/spain/cataluna"
+  ],
+  "mode": "zone",
+  "code": "ES-CT",
+  "name": "Catalogne",
+  "country": "es"
+ },
+ {
+  "job": "es-es-ex",
+  "src": [
+   "europe/spain/extremadura"
+  ],
+  "mode": "zone",
+  "code": "ES-EX",
+  "name": "Estrémadure",
+  "country": "es"
+ },
+ {
+  "job": "es-es-ga",
+  "src": [
+   "europe/spain/galicia"
+  ],
+  "mode": "zone",
+  "code": "ES-GA",
+  "name": "Galice",
+  "country": "es"
+ },
+ {
+  "job": "es-es-ib",
+  "src": [
+   "europe/spain/islas-baleares"
+  ],
+  "mode": "zone",
+  "code": "ES-IB",
+  "name": "Baléares",
+  "country": "es"
+ },
+ {
+  "job": "es-es-ri",
+  "src": [
+   "europe/spain/la-rioja"
+  ],
+  "mode": "zone",
+  "code": "ES-RI",
+  "name": "La Rioja",
+  "country": "es"
+ },
+ {
+  "job": "es-es-md",
+  "src": [
+   "europe/spain/madrid"
+  ],
+  "mode": "zone",
+  "code": "ES-MD",
+  "name": "Madrid",
+  "country": "es"
+ },
+ {
+  "job": "es-es-mc",
+  "src": [
+   "europe/spain/murcia"
+  ],
+  "mode": "zone",
+  "code": "ES-MC",
+  "name": "Murcie",
+  "country": "es"
+ },
+ {
+  "job": "es-es-nc",
+  "src": [
+   "europe/spain/navarra"
+  ],
+  "mode": "zone",
+  "code": "ES-NC",
+  "name": "Navarre",
+  "country": "es"
+ },
+ {
+  "job": "es-es-pv",
+  "src": [
+   "europe/spain/pais-vasco"
+  ],
+  "mode": "zone",
+  "code": "ES-PV",
+  "name": "Pays basque",
+  "country": "es"
+ },
+ {
+  "job": "es-es-vc",
+  "src": [
+   "europe/spain/valencia"
+  ],
+  "mode": "zone",
+  "code": "ES-VC",
+  "name": "Valence",
+  "country": "es"
+ },
+ {
+  "job": "es-cn",
+  "src": [
+   "africa/canary-islands"
+  ],
+  "mode": "zone",
+  "code": "ES-CN",
+  "name": "Canaries",
+  "country": "es"
+ },
+ {
+  "job": "es-ceme",
+  "src": [
+   "europe/spain/ceuta",
+   "europe/spain/melilla"
+  ],
+  "mode": "zone",
+  "code": "ES-CE",
+  "name": "Ceuta et Melilla",
+  "country": "es"
+ }
+]

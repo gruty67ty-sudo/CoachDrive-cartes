@@ -39,10 +39,25 @@ ROADS = {
     "secondary", "secondary_link", "tertiary", "tertiary_link", "unclassified",
     "residential", "living_street",
 }
-DEPS = {
-    "44": "Loire-Atlantique", "49": "Maine-et-Loire", "53": "Mayenne", "72": "Sarthe", "85": "Vendée",
-    "22": "Côtes-d'Armor", "29": "Finistère", "35": "Ille-et-Vilaine", "56": "Morbihan",
-    "14": "Calvados", "27": "Eure", "50": "Manche", "61": "Orne", "76": "Seine-Maritime",
+# Départements à construire (mode --fr) : rempli depuis la ligne de commande
+DEPS = {}
+# Pays des routes en cours (mode --zone) : limitations implicites
+COUNTRY = "fr"
+
+# Limitations implicites par pays (valeurs « XX:urban », « XX:rural »… et autoroute sans panneau)
+IMPLICIT = {
+    "fr": {"urban": 50, "rural": 80, "motorway": 130, "trunk": 110, "living_street": 20, "walk": 20},
+    "be": {"urban": 50, "rural": 90, "motorway": 120, "trunk": 120, "living_street": 20, "walk": 20},
+    "be-vlg": {"urban": 50, "rural": 70, "motorway": 120, "trunk": 120, "living_street": 20},
+    "be-wal": {"urban": 50, "rural": 90, "motorway": 120, "trunk": 120, "living_street": 20},
+    "be-bru": {"urban": 30, "rural": 70, "motorway": 120, "trunk": 120, "living_street": 20},
+    "lu": {"urban": 50, "rural": 90, "motorway": 130, "trunk": 90, "living_street": 20},
+    "ch": {"urban": 50, "rural": 80, "motorway": 120, "trunk": 100, "living_street": 20},
+    "de": {"urban": 50, "rural": 100, "motorway": 999, "trunk": 100, "living_street": 7, "walk": 7, "bicycle_road": 30},
+    "it": {"urban": 50, "rural": 90, "motorway": 130, "trunk": 110, "living_street": 10},
+    "es": {"urban": 50, "rural": 90, "motorway": 120, "trunk": 100, "living_street": 20},
+    "mc": {"urban": 50, "rural": 50, "motorway": 50, "trunk": 50, "living_street": 20},
+    "ad": {"urban": 50, "rural": 90, "motorway": 90, "trunk": 90, "living_street": 20},
 }
 
 
@@ -52,14 +67,20 @@ def speed(v):
     if not v:
         return 0
     s = v.strip().lower()
-    table = {"none": 999, "signals": 999, "walk": 10, "fr:urban": 50, "fr:rural": 80,
-             "fr:motorway": 130, "fr:trunk": 110, "fr:living_street": 20, "fr:walk": 20}
-    if s in table:
-        return table[s]
-    m = re.search(r"fr:zone\s*:?(\d+)", s)
+    if s in ("none", "signals"):
+        return 999
+    if s == "walk":
+        return 10
+    # « FR:urban », « DE:rural », « BE-VLG:rural », « CH:motorway »…
+    m = re.match(r"^([a-z]{2}(?:-[a-z]{2,3})?):([a-z_]+)$", s)
+    if m:
+        tab = IMPLICIT.get(m.group(1)) or IMPLICIT.get(m.group(1)[:2]) or {}
+        if m.group(2) in tab:
+            return tab[m.group(2)]
+    m = re.search(r"[a-z]{2}(?:-[a-z]{2,3})?:zone\s*:?(\d+)", s)
     if m:
         return int(m.group(1))
-    m = re.search(r"fr:(\d+)", s)
+    m = re.search(r"[a-z]{2}(?:-[a-z]{2,3})?:(\d+)", s)
     if m:
         return int(m.group(1))
     m = re.match(r"^(\d+)", s)
@@ -172,7 +193,8 @@ class RoadHandler(osmium.SimpleHandler):
             ow = 1 if (roundabout or base == "motorway") else 0
         generic = (speed(t.get("maxspeed")) or speed(t.get("maxspeed:type")) or speed(t.get("source:maxspeed"))
                    or speed(t.get("zone:maxspeed"))
-                   or (130 if hw == "motorway" else 20 if hw == "living_street" else 0))
+                   or (IMPLICIT[COUNTRY]["motorway"] if hw == "motorway"
+                       else IMPLICIT[COUNTRY]["living_street"] if hw == "living_street" else 0))
         fwd = speed(t.get("maxspeed:forward")) or generic
         bwd = speed(t.get("maxspeed:backward")) or generic
         ref = t.get("ref")
@@ -504,9 +526,15 @@ def tile_bytes(ways, feats, fetched):
 
 
 def main():
-    work, out = sys.argv[1], sys.argv[2]
+    global COUNTRY
+    work, out, job_id = sys.argv[1], sys.argv[2], sys.argv[3]
     os.makedirs(out, exist_ok=True)
     now = int(time.time() * 1000)
+    job = next(j for j in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "regions.json")))
+               if j["job"] == job_id)
+    COUNTRY = job.get("country", "fr")
+    if job["mode"] == "fr":
+        DEPS.update(job["deps"])
 
     print("Lecture des routes…", flush=True)
     rh = RoadHandler()
@@ -531,17 +559,26 @@ def main():
             tiles.setdefault(k, []).append(wi)
     print(f"  {len(tiles)} tuiles avec des routes", flush=True)
 
-    print("Emprises des départements…", flush=True)
-    br = BoundaryRelations()
-    br.apply_file(os.path.join(work, "bounds.osm.pbf"))
-    way_to_codes = {}
-    for code, ids in br.members.items():
-        for i in ids:
-            way_to_codes.setdefault(i, []).append(code)
-    bw = BoundaryWays(way_to_codes)
-    bw.apply_file(os.path.join(work, "bounds.osm.pbf"), locations=True, idx="flex_mem")
-
     polys = read_polys(work)
+    bboxes = {}
+    names = {}
+    if job["mode"] == "fr":
+        print("Emprises des départements…", flush=True)
+        br = BoundaryRelations()
+        br.apply_file(os.path.join(work, "bounds.osm.pbf"))
+        way_to_codes = {}
+        for code, ids in br.members.items():
+            for i in ids:
+                way_to_codes.setdefault(i, []).append(code)
+        bw = BoundaryWays(way_to_codes)
+        bw.apply_file(os.path.join(work, "bounds.osm.pbf"), locations=True, idx="flex_mem")
+        bboxes = bw.bbox
+        names = dict(DEPS)
+    else:
+        # Zone entière : emprise du contour Geofabrik
+        pts = [p for ring in polys for p in ring]
+        bboxes = {job["code"]: [min(p[1] for p in pts), min(p[0] for p in pts), max(p[1] for p in pts), max(p[0] for p in pts)]}
+        names = {job["code"]: job["name"]}
     cache = {}
 
     def complete(x, y):
@@ -555,18 +592,22 @@ def main():
     manifest = {"version": 1, "generated": now, "tiles_format": FORMAT,
                 "source": "© contributeurs OpenStreetMap (ODbL) ; relief Copernicus DEM GLO-30 (© DLR e.V., © Airbus DS)",
                 "deps": {}}
-    for code, name in sorted(DEPS.items()):
-        b = bw.bbox.get(code)
+    for code, name in sorted(names.items()):
+        b = bboxes.get(code)
         if not b:
             print(f"  ! {code} {name} : emprise introuvable, ignoré", flush=True)
             continue
         fname = f"dep_{code}.bin"
+        # Grandes zones peu peuplées (Guyane, Polynésie…) : seules les tuiles avec des routes comptent
+        sparse = job["mode"] == "zone" and (b[2] - b[0]) * (b[3] - b[1]) > 4
         count = 0
         with open(os.path.join(out, fname), "wb") as fh:
             entries = []
             for x in range(tx(b[1]), tx(b[3]) + 1):
                 for y in range(ty(b[0]), ty(b[2]) + 1):
                     k = key(x, y)
+                    if sparse and k not in tiles:
+                        continue
                     full = complete(x, y)
                     if k not in tiles and not full:
                         continue  # zone hors couverture sans route : l'appli la récupérera elle-même
@@ -580,10 +621,10 @@ def main():
             count = len(entries)
         size = os.path.getsize(os.path.join(out, fname))
         manifest["deps"][code] = {"name": name, "file": fname, "bytes": size, "tiles": count,
-                                  "bbox": [round(v, 5) for v in b]}
+                                  "bbox": [round(v, 5) for v in b], "country": COUNTRY, "date": now}
         print(f"  {code} {name} : {count} tuiles, {size // 1024} Ko", flush=True)
 
-    with open(os.path.join(out, "manifest.json"), "w") as fh:
+    with open(os.path.join(out, f"part-{job_id}.json"), "w") as fh:
         json.dump(manifest, fh, ensure_ascii=False, indent=1)
     print("Terminé.", flush=True)
 

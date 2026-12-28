@@ -4,14 +4,39 @@ on:
   schedule:
     - cron: "17 3 2 * *" # le 2 de chaque mois vers 4 h (heure française)
   workflow_dispatch:
+    inputs:
+      only:
+        description: "Construire seulement ces zones (identifiants de regions.json séparés par des virgules, vide = toutes)"
+        required: false
+        default: ""
 
 permissions:
   contents: write
 
 jobs:
-  cartes:
+  liste:
     runs-on: ubuntu-latest
-    timeout-minutes: 240
+    outputs:
+      jobs: ${{ steps.m.outputs.jobs }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: m
+        run: |
+          if [ -n "${{ github.event.inputs.only }}" ]; then
+            echo "jobs=$(echo '${{ github.event.inputs.only }}' | jq -Rc 'split(",") | map(gsub(" "; ""))')" >> "$GITHUB_OUTPUT"
+          else
+            echo "jobs=$(jq -c '[.[].job]' regions.json)" >> "$GITHUB_OUTPUT"
+          fi
+
+  cartes:
+    needs: liste
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        job: ${{ fromJson(needs.liste.outputs.jobs) }}
     steps:
       - name: Récupérer le dépôt
         uses: actions/checkout@v4
@@ -30,15 +55,17 @@ jobs:
       - name: Télécharger les données OpenStreetMap (Geofabrik)
         run: |
           mkdir -p work
-          for r in pays-de-la-loire bretagne basse-normandie haute-normandie; do
-            curl -fsSL --retry 3 -o "work/$r.osm.pbf" "https://download.geofabrik.de/europe/france/$r-latest.osm.pbf"
-            curl -fsSL --retry 3 -o "work/$r.poly" "https://download.geofabrik.de/europe/france/$r.poly"
+          i=0
+          for src in $(jq -r --arg j "${{ matrix.job }}" '.[] | select(.job == $j) | .src[]' regions.json); do
+            i=$((i+1))
+            curl -fsSL --retry 3 -o "work/src$i.osm.pbf" "https://download.geofabrik.de/$src-latest.osm.pbf"
+            curl -fsSL --retry 3 -o "work/src$i.poly" "https://download.geofabrik.de/$src.poly"
           done
           ls -lh work
 
       - name: Fusionner et garder les routes
         run: |
-          osmium merge work/pays-de-la-loire.osm.pbf work/bretagne.osm.pbf work/basse-normandie.osm.pbf work/haute-normandie.osm.pbf -o work/all.osm.pbf
+          if [ "$(ls work/*.osm.pbf | wc -l)" -gt 1 ]; then osmium merge work/src*.osm.pbf -o work/all.osm.pbf; else mv work/src1.osm.pbf work/all.osm.pbf; fi
           osmium tags-filter work/all.osm.pbf \
             w/highway=motorway,motorway_link,trunk,trunk_link,primary,primary_link,secondary,secondary_link,tertiary,tertiary_link,unclassified,residential,living_street \
             n/highway=traffic_signals,stop,give_way,mini_roundabout \
@@ -46,19 +73,59 @@ jobs:
             n/traffic_calming \
             -o work/roads.osm.pbf
           osmium tags-filter work/all.osm.pbf r/boundary=administrative -o work/bounds.osm.pbf
-          rm work/all.osm.pbf work/pays-de-la-loire.osm.pbf work/bretagne.osm.pbf work/basse-normandie.osm.pbf work/haute-normandie.osm.pbf
+          rm -f work/all.osm.pbf work/src*.osm.pbf
           ls -lh work
 
       - name: Construire les cartes
-        run: python3 build_maps.py work out
+        run: python3 build_maps.py work out "${{ matrix.job }}"
 
-      - name: Publier les cartes
+      - name: Publier les paquets
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release view cartes >/dev/null 2>&1 || gh release create cartes --title "Cartes CoachDrive" \
-            --notes "Cartes générées automatiquement chaque mois à partir d'OpenStreetMap. Données © contributeurs OpenStreetMap, licence ODbL. Relief : Copernicus DEM GLO-30 © DLR e.V. 2010-2014 et © Airbus Defence and Space GmbH 2014-2018, programme Copernicus."
-          gh release upload cartes out/* --clobber
+            --notes "Cartes générées automatiquement chaque mois à partir d'OpenStreetMap. Données © contributeurs OpenStreetMap, licence ODbL. Relief : Copernicus DEM GLO-30 © DLR e.V. 2010-2014 et © Airbus Defence and Space GmbH 2014-2018, programme Copernicus." || true
+          for f in out/*.bin; do
+            for t in 1 2 3; do gh release upload cartes "$f" --clobber && break; sleep $((t*20)); done
+          done
+
+      - name: Garder la liste de cette zone
+        uses: actions/upload-artifact@v4
+        with:
+          name: part-${{ matrix.job }}
+          path: out/part-*.json
+
+  manifeste:
+    needs: cartes
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: part-*
+          path: parts
+          merge-multiple: true
+      - name: Assembler et publier manifest.json
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download cartes -p manifest.json -O old.json || echo '{"deps":{}}' > old.json
+          python3 - <<'PY'
+          import json, glob, time
+          m = json.load(open("old.json"))
+          deps = m.get("deps", {})
+          n = 0
+          for f in glob.glob("parts/part-*.json"):
+              p = json.load(open(f))
+              deps.update(p["deps"]); n += len(p["deps"])
+          m.update({"version": 1, "generated": int(time.time() * 1000), "tiles_format": 3,
+                    "source": "© contributeurs OpenStreetMap (ODbL) ; relief Copernicus DEM GLO-30 (© DLR e.V., © Airbus DS)",
+                    "deps": dict(sorted(deps.items()))})
+          json.dump(m, open("manifest.json", "w"), ensure_ascii=False, indent=1)
+          print(n, "paquets mis à jour,", len(deps), "au total")
+          PY
+          gh release upload cartes manifest.json --clobber
 
       - name: Garder la mise à jour mensuelle active
         run: |
