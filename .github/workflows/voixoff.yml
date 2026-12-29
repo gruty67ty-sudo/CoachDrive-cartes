@@ -9,6 +9,12 @@ on:
       vitesse:
         description: "Vitesse de lecture (1 = normale)"
         default: "1.1"
+      texte:
+        description: "Fichier de texte dans voix/"
+        default: "voixoff.txt"
+      prefixe:
+        description: "Préfixe des fichiers produits"
+        default: "v"
 
 permissions:
   contents: write
@@ -23,7 +29,10 @@ jobs:
           python-version: "3.11"
       - run: sudo apt-get update && sudo apt-get install -y ffmpeg
       - run: pip install sherpa-onnx numpy
-      - run: python3 voix/voixoff.py ${{ github.event.inputs.vitesse }} ${{ github.event.inputs.voix }}
+      - env:
+          TEXTE: ${{ github.event.inputs.texte }}
+          PREFIXE: ${{ github.event.inputs.prefixe }}
+        run: python3 voix/voixoff.py ${{ github.event.inputs.vitesse }} ${{ github.event.inputs.voix }}
       - name: Publier
         env:
           GH_TOKEN: ${{ github.token }}
