@@ -7,6 +7,9 @@ on:
         description: "Numéros de voix (0-4 femmes, 5-9 hommes), séparés par des espaces"
         default: "0 1 5 6"
 
+permissions:
+  contents: write
+
 jobs:
   voixoff:
     runs-on: ubuntu-latest
@@ -17,7 +20,9 @@ jobs:
           python-version: "3.11"
       - run: pip install sherpa-onnx numpy
       - run: python3 voix/voixoff.py ${{ github.event.inputs.voix }}
-      - uses: actions/upload-artifact@v4
-        with:
-          name: voixoff
-          path: voixoff/*.wav
+      - name: Publier
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view voixoff >/dev/null 2>&1 || gh release create voixoff --title "Voix off vidéo" --notes "Voix off de la vidéo Google Play (voix Supertonic 3, licence Open RAIL-M)."
+          gh release upload voixoff voixoff/*.wav --clobber
