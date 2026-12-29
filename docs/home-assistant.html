@@ -1,0 +1,101 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>Home Assistant – CoachDrive</title>
+<style>body{font-family:system-ui,sans-serif;max-width:46rem;margin:0 auto;padding:1rem 16px 3rem;line-height:1.55;color:#1d2a22;background:#fff}
+nav a{margin-right:1rem} h1{font-size:1.6rem} h2{font-size:1.2rem;margin-top:2rem} h3{font-size:1.02rem;margin-top:1.3rem} a{color:#1f7a4d}
+code{background:#eef3ef;padding:.1em .35em;border-radius:4px;font-size:.92em;word-break:break-all}
+.box{border-left:4px solid #1f7a4d;background:#f2f7f3;padding:.6rem .9rem;margin:1rem 0;border-radius:0 6px 6px 0}
+.warn{border-left-color:#d98b00;background:#fff6e6}
+table{border-collapse:collapse;width:100%;font-size:.92rem;margin:.6rem 0} th,td{border-bottom:1px solid #d8e2dc;padding:.35rem .4rem;text-align:left;vertical-align:top}
+.flow{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;margin:.8rem 0}.flow span{border:1px solid #9fc5ae;border-radius:8px;padding:.35rem .6rem;background:#f7fbf8}
+@media (prefers-color-scheme:dark){body{color:#e3ebe6;background:#121a15} a{color:#6fd3a0} code{background:#1e2822}
+.box{background:#18231c}.warn{background:#2a2414}.flow span{background:#18231c;border-color:#2f5a42} th,td{border-color:#2a3a30}}</style></head>
+<body><nav><a href="index.html">CoachDrive</a> <a href="home-assistant.html">Home Assistant</a> <a href="confidentialite.html">Confidentialité</a></nav>
+<h1>Envoyer CoachDrive vers Home Assistant</h1>
+<p>Chaque voiture devient un appareil dans Home Assistant, avec ses capteurs : consommation, kilomètres, coûts, entretien, codes défaut, trajet en cours, économies, défi de la semaine. Comptez 10 minutes.</p>
+
+<h2>Comment ça marche</h2>
+<div class="flow"><span>📱 CoachDrive</span>→<span>🌐 adresse de ton Home Assistant + jeton</span>→<span>🏠 Home Assistant publie en MQTT</span>→<span>🦟 Mosquitto</span>→<span>📊 appareils et capteurs créés tout seuls</span></div>
+<p>Le téléphone ne se connecte <strong>pas</strong> directement au serveur MQTT : il parle à Home Assistant par son adresse habituelle (la même que l'application Home Assistant), avec un jeton d'accès. Home Assistant publie ensuite les messages en MQTT, et la découverte MQTT crée les capteurs. Avantage : rien à ouvrir de plus sur ta box, pas de mot de passe MQTT dans le téléphone.</p>
+<p>Ce qu'il te faut :</p>
+<ul>
+<li>Home Assistant OS (ou « Supervised ») pour installer Mosquitto en un clic. Avec Home Assistant « Container » (Docker), voir <a href="#docker">l'encadré plus bas</a>.</li>
+<li>CoachDrive sur ton téléphone, avec au moins un véhicule.</li>
+<li>Pour recevoir les données hors de chez toi : un accès à distance (voir <a href="#dehors">Envoi hors de chez toi</a>).</li>
+</ul>
+
+<h2>1. Installer Mosquitto (le serveur MQTT)</h2>
+<p>Si tu utilises déjà MQTT (Zigbee2MQTT, etc.), passe directement à l'étape 2.</p>
+<ol>
+<li>Dans Home Assistant : <strong>Paramètres › Applications</strong> (anciennement <em>Modules complémentaires</em>) › <strong>Boutique</strong>.</li>
+<li>Cherche <strong>Mosquitto broker</strong>, ouvre-le, touche <strong>Installer</strong>.</li>
+<li>Une fois installé : active <strong>Démarrer au démarrage</strong> et <strong>Chien de garde</strong>, puis <strong>Démarrer</strong>.</li>
+<li>Va dans <strong>Paramètres › Appareils et services</strong> : une intégration <strong>MQTT</strong> est « découverte ». Touche <strong>Ajouter</strong> puis <strong>Valider</strong>.</li>
+</ol>
+<div class="box"><strong>Et l'utilisateur MQTT ?</strong> CoachDrive n'en a pas besoin : c'est Home Assistant qui publie, avec les identifiants que l'intégration a reçus automatiquement de Mosquitto.
+Si un autre appareil de ta maison doit se connecter à Mosquitto, crée-lui un utilisateur Home Assistant dédié : <strong>Paramètres › Personnes › Utilisateurs › Ajouter un utilisateur</strong> (onglet visible avec le <em>mode avancé</em> activé dans ton profil), par exemple « mqtt », sans droits d'administrateur. Mosquitto accepte les utilisateurs de Home Assistant.</div>
+<div class="box" id="docker"><strong>Home Assistant Container (Docker)</strong> : la boutique d'applications n'existe pas. Lance un conteneur <code>eclipse-mosquitto</code> à côté, avec un fichier de mots de passe, puis ajoute l'intégration MQTT à la main (<strong>Paramètres › Appareils et services › Ajouter une intégration › MQTT</strong>) avec l'adresse, le port 1883 et l'utilisateur du conteneur. La suite est identique.</div>
+
+<h2>2. Vérifier que la découverte MQTT est active</h2>
+<p><strong>Paramètres › Appareils et services › MQTT › ⚙ Configurer › Options</strong> : <strong>Activer la découverte</strong> doit être coché, avec le préfixe <code>homeassistant</code> (valeurs par défaut). Si tu ne les as jamais modifiées, rien à faire.</p>
+
+<h2>3. Créer un jeton d'accès</h2>
+<ol>
+<li>Clique sur ton nom en bas à gauche (ton <strong>profil</strong>) › onglet <strong>Sécurité</strong>.</li>
+<li>Tout en bas : <strong>Jetons d'accès longue durée › Créer un jeton</strong>, nomme-le « CoachDrive ».</li>
+<li>Copie-le tout de suite : il n'est affiché qu'une fois. Garde-le pour toi, ne l'envoie à personne.</li>
+</ol>
+<div class="box warn">Ce jeton donne accès à tout ton Home Assistant. CoachDrive le garde chiffré sur le téléphone. Si tu changes de téléphone ou si tu as un doute, supprime-le dans ton profil et crée-en un autre.</div>
+
+<h2>4. Régler CoachDrive</h2>
+<ol>
+<li>Dans CoachDrive : <strong>Réglages › Home Assistant</strong>.</li>
+<li><strong>Adresse</strong> : celle que tu tapes dans ton navigateur pour ouvrir Home Assistant, sans rien après (par exemple <code>https://xxxx.ui.nabu.casa</code> ou <code>http://192.168.1.10:8123</code>).</li>
+<li><strong>Jeton</strong> : colle le jeton de l'étape 3.</li>
+<li>Touche <strong>Tester</strong> : tu dois lire « Connexion OK ». Puis <strong>Enregistrer</strong>, puis <strong>Créer / envoyer</strong>.</li>
+</ol>
+<h3>Fréquence des envois</h3>
+<table><tr><th>Réglage</th><th>Choix</th></tr>
+<tr><td>Pendant un trajet</td><td>toutes les 10 s, 30 s (par défaut), 1 min, 5 min, ou en fin de trajet seulement</td></tr>
+<tr><td>Hors trajet</td><td>à heures fixes (12 h et 19 h par défaut), toutes les X heures, ou jamais</td></tr>
+<tr><td>Après une saisie</td><td>une minute après un plein, un entretien ou une dépense</td></tr></table>
+
+<h2>5. Retrouver tes voitures dans Home Assistant</h2>
+<p><strong>Paramètres › Appareils et services › MQTT › Appareils</strong> : un appareil <strong>« CoachDrive · ta voiture »</strong> par véhicule.</p>
+<p>Les entités s'appellent <code>sensor.coachdrive_&lt;préfixe&gt;_&lt;donnée&gt;</code>, par exemple <code>sensor.coachdrive_corsa_last_trip_l100</code>. Le préfixe de chaque voiture se règle dans CoachDrive, dans la fiche du véhicule (champ <strong>Préfixe des entités</strong>) ; sans préfixe, c'est <code>sensor.coachdrive_Le préfixe de chaque voiture est affiché dans CoachDrive (<strong>Réglages › Home Assistant</strong>).lt;donnéeLe préfixe de chaque voiture est affiché dans CoachDrive (<strong>Réglages › Home Assistant</strong>).gt;</code>. Les principales :</p>
+<table><tr><th>Domaine</th><th>Données</th></tr>
+<tr><td>En direct</td><td><code>speed</code>, <code>rpm</code>, <code>gear</code>, <code>inst_l100</code>, <code>coolant</code>, <code>trip_km</code>, <code>trip_l100</code>, <code>slope</code>, <code>connected</code></td></tr>
+<tr><td>Dernier trajet</td><td><code>last_trip_km</code>, <code>last_trip_l100</code>, <code>last_trip_cost</code>, <code>last_trip_score</code> (+ une note par critère), <code>last_trip_saved_eur</code>, <code>last_trip_end</code></td></tr>
+<tr><td>Plein et réservoir</td><td><code>fill_km</code>, <code>fill_l100</code>, <code>fill_cost</code>, <code>tank_liters</code>, <code>autonomy</code>, <code>last_fill_price</code></td></tr>
+<tr><td>Mois et année</td><td><code>month_km</code>, <code>month_l100</code>, <code>month_cost</code>, <code>last_month_*</code>, <code>year_total</code>, <code>year_per_km</code></td></tr>
+<tr><td>Entretien</td><td><code>maint_&lt;entretien&gt;_km</code>, <code>maint_&lt;entretien&gt;_days</code>, <code>tasks_open</code>, <code>tasks_overdue</code></td></tr>
+<tr><td>Santé moteur (boîtier OBD)</td><td><code>mil</code> (voyant), <code>dtc_count</code>, <code>ct_ready</code>, <code>dtc_last_read</code></td></tr>
+<tr><td>Motivation</td><td><code>total_saved_eur</code>, <code>challenge</code></td></tr></table>
+<p>En mode sans boîtier (GPS), les données moteur (régime, rapport, voyant…) restent vides : c'est normal.</p>
+
+<h2>6. Aller plus loin</h2>
+<h3>Marquer un entretien fait depuis Home Assistant</h3>
+<p>Crée une entrée <strong>Bouton</strong> par entretien (<strong>Paramètres › Appareils et services › Entrées › Créer une entrée › Bouton</strong>) avec l'identifiant exact affiché dans CoachDrive (<strong>Réglages › Home Assistant › Le pas-à-pas</strong>). Un appui dans Home Assistant marque l'entretien fait au prochain envoi.</p>
+<h3>Quatre automatisations prêtes à copier</h3>
+<p>Dans CoachDrive, <strong>Réglages › Home Assistant › Le pas-à-pas</strong>, étape 6 : bilan du trajet à l'arrivée, rappel d'entretien, alerte voyant moteur et bilan du mois. Le texte copié contient déjà les bons noms de capteurs ; il reste à remplacer <code>notify.mobile_app_ton_telephone</code> par ton téléphone, puis à coller dans <strong>Paramètres › Automatisations et scènes › Créer › ⋮ › Modifier en YAML</strong>.</p>
+
+<h2 id="dehors">Envoi hors de chez toi</h2>
+<p>CoachDrive envoie les données là où se trouve le téléphone : en voiture, souvent loin du Wi-Fi de la maison. Avec une adresse locale (<code>192.168…</code>, <code>homeassistant.local</code>), Home Assistant n'est joignable qu'à la maison.</p>
+<table><tr><th>Solution</th><th>Pour</th><th>Contre</th></tr>
+<tr><td><strong>Home Assistant Cloud</strong> (Nabu Casa)</td><td>Le plus simple : une adresse <code>https://xxxx.ui.nabu.casa</code> qui marche partout, sans toucher à ta box. Finance le projet Home Assistant.</td><td>Abonnement payant.</td></tr>
+<tr><td><strong>Ton propre nom de domaine</strong> (DuckDNS + Let's Encrypt, proxy Nginx, Cloudflare Tunnel…)</td><td>Gratuit, adresse <code>https://</code> qui marche partout.</td><td>Plus technique ; ouvrir un port expose Home Assistant à Internet : mot de passe solide et authentification à deux facteurs indispensables.</td></tr>
+<tr><td><strong>VPN</strong> (Tailscale, WireGuard)</td><td>Rien d'exposé sur Internet.</td><td>Le VPN doit rester actif en permanence sur le téléphone ; utilise alors l'adresse du VPN dans CoachDrive.</td></tr>
+<tr><td><strong>Adresse locale seulement</strong></td><td>Rien à installer.</td><td>Envois uniquement à la maison.</td></tr></table>
+<div class="box"><strong>Si Home Assistant n'est pas joignable</strong> (pas de réseau, adresse locale hors de chez toi) : rien n'est perdu côté totaux. Android relance l'envoi plus tard, et Home Assistant reçoit l'état complet au prochain envoi réussi (derniers trajets, totaux, entretien). Seules les valeurs « en direct » du trajet (vitesse, régime…) ne sont pas rattrapées.</div>
+<p>Volume de données : quelques kilo-octets par envoi, négligeable sur un forfait mobile.</p>
+
+<h2>Dépannage</h2>
+<table><tr><th>Symptôme</th><th>Solution</th></tr>
+<tr><td>« Jeton refusé (401) »</td><td>Jeton mal copié ou supprimé : crée-en un nouveau (étape 3).</td></tr>
+<tr><td>« Échec : timeout » ou « Unable to resolve host »</td><td>Adresse injoignable depuis le téléphone : ouvre-la dans le navigateur du téléphone, en 4G, pour vérifier. Hors de chez toi, voir <a href="#dehors">Envoi hors de chez toi</a>.</td></tr>
+<tr><td>« Connexion OK » mais aucun appareil</td><td>L'intégration MQTT n'est pas ajoutée ou la découverte est désactivée (étapes 1 et 2), ou Mosquitto est arrêté. Puis touche <strong>Créer / envoyer</strong> dans CoachDrive.</td></tr>
+<tr><td>Erreur 400 « service mqtt.publish introuvable »</td><td>L'intégration MQTT n'est pas installée (étape 1).</td></tr>
+<tr><td>Capteurs en double après un changement de nom de voiture</td><td>Dans Home Assistant, supprime l'ancien appareil « CoachDrive · … » (Paramètres › Appareils), puis <strong>Créer / envoyer</strong>.</td></tr>
+<tr><td>Valeurs « Inconnu » en mode GPS</td><td>Normal pour les données moteur : elles demandent le boîtier OBD.</td></tr></table>
+
+<p style="margin-top:2rem;color:#6b7c72">Une question, un souci ? Écris à <a href="mailto:devbatapp@gmail.com">devbatapp@gmail.com</a>.</p>
+</body></html>
