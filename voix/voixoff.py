@@ -38,13 +38,10 @@ for sid in voices:
         g = sherpa_onnx.GenerationConfig()
         g.sid = sid
         g.speed = speed
-        extra = {"lang": "fr"}
-        for k in ("num_steps", "num_inference_steps"):
-            extra[k] = "16"
-        try:
-            g.extra = extra
-        except Exception:
-            g.extra = {"lang": "fr"}
+        g.extra = {"lang": "fr"}
+        # Plus d'étapes = voix plus naturelle ; silences un peu plus courts = plus dynamique
+        g.num_steps = int(os.environ.get("NUM_STEPS", "16"))
+        g.silence_scale = float(os.environ.get("SILENCE", "0.8"))
         a = tts.generate(t, g)
         s = np.clip(np.array(a.samples), -1, 1)
         name = f"voixoff/v{sid}_{i}.wav"
