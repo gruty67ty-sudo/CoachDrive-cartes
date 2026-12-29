@@ -1,0 +1,23 @@
+name: Voix off vidéo
+
+on:
+  workflow_dispatch:
+    inputs:
+      voix:
+        description: "Numéros de voix (0-4 femmes, 5-9 hommes), séparés par des espaces"
+        default: "0 1 5 6"
+
+jobs:
+  voixoff:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install sherpa-onnx numpy
+      - run: python3 voix/voixoff.py ${{ github.event.inputs.voix }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: voixoff
+          path: voixoff/*.wav
