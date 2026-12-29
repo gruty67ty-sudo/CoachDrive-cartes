@@ -5,7 +5,10 @@ on:
     inputs:
       voix:
         description: "Numéros de voix (0-4 femmes, 5-9 hommes), séparés par des espaces"
-        default: "0 1 5 6"
+        default: "0 1 2 3 4 5 6 7 8 9"
+      vitesse:
+        description: "Vitesse de lecture (1 = normale)"
+        default: "1.1"
 
 permissions:
   contents: write
@@ -18,11 +21,12 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
       - run: pip install sherpa-onnx numpy
-      - run: python3 voix/voixoff.py ${{ github.event.inputs.voix }}
+      - run: python3 voix/voixoff.py ${{ github.event.inputs.vitesse }} ${{ github.event.inputs.voix }}
       - name: Publier
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release view voixoff >/dev/null 2>&1 || gh release create voixoff --title "Voix off vidéo" --notes "Voix off de la vidéo Google Play (voix Supertonic 3, licence Open RAIL-M)."
-          gh release upload voixoff voixoff/*.wav --clobber
+          gh release upload voixoff voixoff/*.wav voixoff/*.mp3 --clobber
