@@ -1,0 +1,89 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>Privacy – CoachDrive</title>
+<style>body{font-family:system-ui,sans-serif;max-width:46rem;margin:0 auto;padding:1rem 16px 3rem;line-height:1.55;color:#1d2a22;background:#fff}
+nav a{margin-right:1rem} nav.l{font-size:.85rem;margin-top:.3rem} h1{font-size:1.6rem} h2{font-size:1.15rem;margin-top:1.6rem} h3{font-size:1rem;margin:1.1rem 0 .3rem} a{color:#1f7a4d}
+@media (prefers-color-scheme:dark){body{color:#e3ebe6;background:#121a15} a{color:#6fd3a0}}</style></head>
+<body><nav><a href="cgu.html">Terms of use</a> <a href="confidentialite.html">Privacy</a> <a href="mentions.html">Legal notices</a> <a href="licences.html">Licences and credits</a></nav><nav class="l"><a href="../confidentialite.html" hreflang="fr">Français</a> · <strong>English</strong> · <a href="../de/confidentialite.html" hreflang="de">Deutsch</a> · <a href="../it/confidentialite.html" hreflang="it">Italiano</a> · <a href="../es/confidentialite.html" hreflang="es">Español</a> · <a href="../nl/confidentialite.html" hreflang="nl">Nederlands</a></nav>
+<h1>Privacy policy</h1>
+<p>Version 8 of 30 December 2026.</p>
+<h2>In short</h2>
+<ul>
+<li>No account, no advertising, no audience measurement, no sale of data.</li>
+<li>Your data stays on your phone. The publisher has no access to it and runs no server that would receive it.</li>
+<li>Some features query external services, listed below. They send them your phone&#x27;s IP address and, for some, an approximate location. You can turn these features off in Settings, Privacy section.</li>
+</ul>
+<h2>1. Controller</h2>
+<p>The app is published by devbat, a private individual (devbatapp@gmail.com). The publisher receives no data from the app. Each external service mentioned is responsible for the data it receives.</p>
+<h2>2. Data stored on your phone</h2>
+<ul>
+<li><strong>Location</strong>: GPS position, speed and altitude during trips, including when the app is closed or the screen is off. They are used to measure trips, to announce speed limits, roundabouts and slopes, and to recognise your usual trips and the places you name (home, work…).</li>
+<li><strong>Vehicle</strong>: data read by the OBD adapter, such as the vehicle identification number (VIN), mileage, engine speed, speed, consumption, temperatures and fault codes.</li>
+<li><strong>Bluetooth accessories</strong> (if you use them): identifier, pressure, temperature and battery of the tyre sensors you pair; voltages measured by the battery tester. Tyre sensors broadcast their readings to all nearby devices: the app only records those you pair with your wheels.</li>
+<li><strong>Your use</strong>: trips and scores, fill-ups and prices paid, fuel used, expenses, maintenance, garages and stations you note (with their phone number and address if you enter them), attachments (photos of invoices…), your car profiles.</li>
+<li><strong>Settings</strong>: including the chosen language, the address of your Home Assistant server and its access token.</li>
+<li><strong>Barometer</strong>: the pressure measured by the phone or watch, used to calculate the slope.</li>
+<li><strong>Driving detection</strong> (GPS mode, if you turn it on): Android tells the app when you get into or out of a car, to start and end trips. This activity recognition is calculated on the phone by Google Play services; the app only receives &quot;in a vehicle&quot; or &quot;no longer in a vehicle&quot; and does not record it.</li>
+<li><strong>NFC sticker</strong> (if you use one): it only contains your vehicle&#x27;s internal number in the app, nothing else.</li>
+<li><strong>Technical log</strong>: a crash report, kept on the phone. It is only sent if you choose to share it.</li>
+</ul>
+<p>This data is stored in the app&#x27;s private storage, inaccessible to other apps. It is kept until you delete it (a trip, a fill-up, a car…) or uninstall the app.</p>
+<h2>3. What leaves your phone</h2>
+<ul>
+<li><strong>Fuel prices</strong> (can be turned off): to list nearby stations, the app sends the coordinates of your position to the public service data.economie.gouv.fr (French Ministry of the Economy).</li>
+<li><strong>Maps, model database, realistic voice and translations</strong>: the files are downloaded from GitHub (GitHub, Inc., Microsoft group, United States), which receives the phone&#x27;s IP address and the name of the areas or language requested.</li>
+<li><strong>Road data on the fly</strong> (can be turned off): when you drive in an area that has not been downloaded, the app requests the roads of a small area around you from the public servers of the OpenStreetMap Overpass API (overpass-api.de, overpass.kumi.systems), run by volunteers in Germany. Your approximate position is thus revealed to them.</li>
+<li><strong>Addresses</strong>: to display the address of your usual places, the app uses Android&#x27;s geocoding service (generally provided by Google), which receives the coordinates of these places.</li>
+<li><strong>Weather</strong> (can be turned off): during a trip, the app requests the current weather (temperature, rain, fog) from the free Open-Meteo service (Switzerland), at most every 15 minutes, to warn you and adapt speed limits in rain. Only a position rounded to about 1 km is sent; Open-Meteo receives no identifier and no trip.</li>
+<li><strong>Shopping links</strong>: the guide to adapters and accessories opens Amazon pages in your browser or the Amazon app. Amazon then receives the usual information of a visit under its own policy; the app sends it nothing else.</li>
+<li><strong>Directions and calls</strong>: when you tap &quot;Go there&quot;, &quot;Directions&quot; or &quot;Call&quot;, the destination or number is passed to the maps app, Waze or the phone, which process them under their own rules.</li>
+<li><strong>Home Assistant</strong>: only if you set it up. Your cars&#x27; data (statistics, live data, trips, maintenance, fault codes, tyres, battery) is sent to your own server, and via Nabu Casa if you use its remote access. Your GPS position is not sent.</li>
+<li><strong>Watch</strong>: if you use the watch app, information (pressure, consumption, alerts) passes between the phone and the watch through Google Play services.</li>
+<li><strong>Android backup</strong>: if backup is turned on in Android&#x27;s settings, your data (including the Home Assistant token, but without the maps) is included in your Google account backup, encrypted when the screen is locked with a code. It is also restored when transferring to a new phone.</li>
+<li><strong>Export and sharing</strong>: when you export a backup or a report, you choose the recipient.</li>
+<li><strong>Speech synthesis</strong>: the coach&#x27;s sentences are read by the realistic voice, calculated on the phone, or by Android&#x27;s speech engine, under its own rules.</li>
+<li><strong>Google Play</strong>: Google collects installation statistics and crash reports under its own privacy policy.</li>
+<li><strong>Closed test</strong>: the publisher knows the e-mail address you gave to be among the testers, and the messages you send. They are only used for the test and support.</li>
+</ul>
+<p>Some of these services (Google, GitHub) may transfer data to the United States, with the safeguards they put in place (EU–US Data Privacy Framework, standard contractual clauses).</p>
+<h2>4. Legal basis</h2>
+<p>This processing serves to run the features you choose to use. Location, Bluetooth, NFC and notifications depend on Android permissions, which you can withdraw at any time in the phone&#x27;s settings; the features concerned then stop working. For the data it holds (tester e-mail address, messages), the publisher relies on your request to take part in the test or to get an answer.</p>
+<h2>5. Security</h2>
+<p>Exchanges with the services mentioned are encrypted (HTTPS). For Home Assistant, this is the case if the address you enter starts with &quot;https&quot;. Protect your phone with a lock code.</p>
+<h2>6. Your rights</h2>
+<p>As your data is on your phone, you can view, correct, export and delete it directly in the app. Uninstalling the app erases everything, except any backup in your Google account, which you can delete from that account.</p>
+<p>For the data the publisher holds (tester e-mail address, messages), you have the rights of access, rectification, erasure, objection, restriction and portability: write to devbatapp@gmail.com. You will receive an answer within one month.</p>
+<h2>Depending on your country</h2>
+<h3>France (including overseas territories)</h3>
+<p>Processing is governed by the General Data Protection Regulation (Regulation (EU) 2016/679, &quot;GDPR&quot;) and by national law: loi n° 78-17 du 6 janvier 1978 (loi « Informatique et Libertés »).</p>
+<p>You can lodge a complaint with the supervisory authority: Commission nationale de l&#x27;informatique et des libertés (CNIL) (www.cnil.fr).</p>
+<h3>Belgium</h3>
+<p>Processing is governed by the General Data Protection Regulation (Regulation (EU) 2016/679, &quot;GDPR&quot;) and by national law: loi du 30 juillet 2018 / wet van 30 juli 2018.</p>
+<p>You can lodge a complaint with the supervisory authority: Autorité de protection des données / Gegevensbeschermingsautoriteit (www.autoriteprotectiondonnees.be / www.gegevensbeschermingsautoriteit.be).</p>
+<h3>Luxembourg</h3>
+<p>Processing is governed by the General Data Protection Regulation (Regulation (EU) 2016/679, &quot;GDPR&quot;) and by national law: loi du 1er août 2018.</p>
+<p>You can lodge a complaint with the supervisory authority: Commission nationale pour la protection des données (CNPD) (cnpd.public.lu).</p>
+<h3>Germany</h3>
+<p>Processing is governed by the General Data Protection Regulation (Regulation (EU) 2016/679, &quot;GDPR&quot;) and by national law: Bundesdatenschutzgesetz (BDSG).</p>
+<p>You can lodge a complaint with the supervisory authority: the data protection authority of your federal state (Land) or the Bundesbeauftragter für den Datenschutz und die Informationsfreiheit (BfDI) (www.bfdi.bund.de).</p>
+<h3>Italy</h3>
+<p>Processing is governed by the General Data Protection Regulation (Regulation (EU) 2016/679, &quot;GDPR&quot;) and by national law: Codice in materia di protezione dei dati personali (d.lgs. 196/2003).</p>
+<p>You can lodge a complaint with the supervisory authority: Garante per la protezione dei dati personali (www.garanteprivacy.it).</p>
+<h3>Spain</h3>
+<p>Processing is governed by the General Data Protection Regulation (Regulation (EU) 2016/679, &quot;GDPR&quot;) and by national law: Ley Orgánica 3/2018 de Protección de Datos Personales y garantía de los derechos digitales (LOPDGDD).</p>
+<p>You can lodge a complaint with the supervisory authority: Agencia Española de Protección de Datos (AEPD) (www.aepd.es).</p>
+<h3>Switzerland</h3>
+<p>Processing is governed by national law: loi fédérale sur la protection des données du 25 septembre 2020 (LPD / DSG). When services located in the European Union or the United States receive data, they apply their own safeguards.</p>
+<p>You can lodge a complaint with the supervisory authority: Préposé fédéral à la protection des données et à la transparence (PFPDT / EDÖB) (www.edoeb.admin.ch).</p>
+<h3>Monaco</h3>
+<p>Processing is governed by national law: loi n° 1.565 du 3 décembre 2024 relative à la protection des données personnelles. When services located in the European Union or the United States receive data, they apply their own safeguards.</p>
+<p>You can lodge a complaint with the supervisory authority: Autorité de protection des données personnelles (APDP) (www.apdp.mc).</p>
+<h3>Andorra</h3>
+<p>Processing is governed by national law: Llei 29/2021, del 28 d&#x27;octubre, qualificada de protecció de dades personals. When services located in the European Union or the United States receive data, they apply their own safeguards.</p>
+<p>You can lodge a complaint with the supervisory authority: Agència Andorrana de Protecció de Dades (APDA) (www.apda.ad).</p>
+<h3>Other countries</h3>
+<p>You can lodge a complaint with your country&#x27;s data protection authority. In the European Union, processing is governed by Regulation (EU) 2016/679 (&quot;GDPR&quot;).</p>
+<h2>7. Audience</h2>
+<p>The app is intended for drivers. It is not intended for children.</p>
+<h2>8. Changes</h2>
+<p>Any new version of this policy will be shown to you in the app.</p>
+</body></html>

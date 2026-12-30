@@ -1,13 +1,13 @@
 <!doctype html><html lang="fr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1"><title>Conditions d'utilisation – CoachDrive</title>
 <style>body{font-family:system-ui,sans-serif;max-width:46rem;margin:0 auto;padding:1rem 16px 3rem;line-height:1.55;color:#1d2a22;background:#fff}
-nav a{margin-right:1rem} h1{font-size:1.6rem} h2{font-size:1.15rem;margin-top:1.6rem} a{color:#1f7a4d}
+nav a{margin-right:1rem} nav.l{font-size:.85rem;margin-top:.3rem} h1{font-size:1.6rem} h2{font-size:1.15rem;margin-top:1.6rem} h3{font-size:1rem;margin:1.1rem 0 .3rem} a{color:#1f7a4d}
 @media (prefers-color-scheme:dark){body{color:#e3ebe6;background:#121a15} a{color:#6fd3a0}}</style></head>
-<body><nav><a href="cgu.html">Conditions d&#x27;utilisation</a> <a href="confidentialite.html">Confidentialité</a> <a href="mentions.html">Mentions légales</a> <a href="licences.html">Licences et crédits</a></nav>
+<body><nav><a href="cgu.html">Conditions d&#x27;utilisation</a> <a href="confidentialite.html">Confidentialité</a> <a href="mentions.html">Mentions légales</a> <a href="licences.html">Licences et crédits</a></nav><nav class="l"><strong>Français</strong> · <a href="en/cgu.html" hreflang="en">English</a> · <a href="de/cgu.html" hreflang="de">Deutsch</a> · <a href="it/cgu.html" hreflang="it">Italiano</a> · <a href="es/cgu.html" hreflang="es">Español</a> · <a href="nl/cgu.html" hreflang="nl">Nederlands</a></nav>
 <h1>Conditions générales d&#x27;utilisation</h1>
-<p>Version 7 du 28 décembre 2026.</p>
+<p>Version 8 du 30 décembre 2026.</p>
 <h2>1. Objet</h2>
-<p>CoachDrive est une application Android gratuite d&#x27;aide à l&#x27;éco-conduite. Elle fonctionne de deux façons, au choix pour chaque véhicule : reliée à un boîtier OBD (type ELM327) branché sur la prise diagnostic du véhicule (mode complet), ou sans boîtier, à partir du GPS du téléphone (mode GPS). Elle estime la consommation, conseille le conducteur à la voix, enregistre les trajets, les pleins et l&#x27;entretien, lit les codes défaut et peut envoyer ces informations vers un serveur Home Assistant appartenant à l&#x27;utilisateur. Une application compagnon pour montre Wear OS est proposée en option.</p>
+<p>CoachDrive est une application Android gratuite d&#x27;aide à l&#x27;éco-conduite. Elle fonctionne de deux façons, au choix pour chaque véhicule : reliée à un boîtier OBD (type ELM327) branché sur la prise diagnostic du véhicule (mode complet), ou sans boîtier, à partir du GPS du téléphone (mode GPS). Elle estime la consommation, conseille le conducteur à la voix, enregistre les trajets, les pleins et l&#x27;entretien, lit les codes défaut et peut envoyer ces informations vers un serveur Home Assistant appartenant à l&#x27;utilisateur. Elle peut aussi lire des accessoires Bluetooth facultatifs (capteurs de pression des pneus, testeur de batterie) et un autocollant NFC. Une application compagnon pour montre Wear OS est proposée en option.</p>
 <p>Les présentes conditions encadrent l&#x27;utilisation de CoachDrive et de son application pour montre.</p>
 <h2>2. Acceptation</h2>
 <p>L&#x27;utilisation de CoachDrive suppose d&#x27;accepter les présentes conditions et d&#x27;avoir pris connaissance de la politique de confidentialité, ce qui est demandé au premier lancement. Si vous ne les acceptez pas, n&#x27;utilisez pas l&#x27;application et désinstallez-la.</p>
@@ -19,52 +19,112 @@ nav a{margin-right:1rem} h1{font-size:1.6rem} h2{font-size:1.15rem;margin-top:1.
 <ul>
 <li>CoachDrive nécessite un téléphone Android 10 ou plus récent. Le mode complet nécessite en plus un boîtier OBD compatible ELM327 (Bluetooth Low Energy ou Bluetooth classique), non fourni. Le mode GPS fonctionne sans boîtier, avec moins de fonctions (pas de rapport conseillé, de régime ni de diagnostic).</li>
 <li>Les motos et scooters sont pris en charge en mode GPS uniquement (pas de boîtier OBD pour les deux-roues).</li>
-<li>Les informations disponibles varient selon le véhicule, son année et son constructeur. La compatibilité avec un véhicule ou un boîtier donné n&#x27;est pas garantie.</li>
-<li>Un boîtier laissé branché reste alimenté par la batterie du véhicule. Débranchez-le si le véhicule reste longtemps immobilisé.</li>
+<li>Les informations disponibles varient selon le véhicule, son année et son constructeur. La compatibilité avec un véhicule, un boîtier ou un accessoire donné n&#x27;est pas garantie.</li>
+<li>Un boîtier ou un testeur de batterie laissé branché reste alimenté par la batterie du véhicule. Débranchez-le si le véhicule reste longtemps immobilisé.</li>
 <li>CoachDrive envoie au véhicule des demandes de lecture standard. La seule commande qui modifie quelque chose est l&#x27;effacement des codes défaut, que vous déclenchez vous-même : elle éteint le voyant moteur sans réparer la panne et remet à zéro les tests antipollution, ce qui peut faire échouer un contrôle technique passé juste après.</li>
+<li>Les capteurs de pression des pneus et les testeurs de batterie Bluetooth sont des accessoires de fabricants tiers, lus en écoute de leurs signaux. Leurs mesures peuvent être fausses ou absentes : elles ne remplacent pas le système de surveillance des pneus du véhicule, un contrôle au manomètre ni un test de batterie par un professionnel.</li>
 </ul>
 <h2>6. Sécurité au volant</h2>
 <ul>
-<li>Le conducteur reste seul responsable de sa conduite et du respect du code de la route.</li>
-<li>Ne manipulez pas le téléphone ni la montre en conduisant. Tenir un téléphone en main en circulation est interdit (article R412-6-1 du code de la route). Fixez le téléphone dans un support et faites les réglages à l&#x27;arrêt.</li>
-<li>Les conseils vocaux, alertes et indications (limitations de vitesse, ronds-points, stops, pentes, distances, rapports) sont de simples aides. Ils peuvent être absents, en retard ou faux. La signalisation en place, les conditions de circulation et la prudence priment toujours.</li>
+<li>Le conducteur reste seul responsable de sa conduite et du respect du code de la route du pays où il circule.</li>
+<li>Ne manipulez pas le téléphone ni la montre en conduisant. Fixez le téléphone dans un support et faites les réglages à l&#x27;arrêt.</li>
+<li>Les conseils vocaux, alertes et indications (limitations de vitesse, ronds-points, stops, pentes, virages, distances, rapports, pression des pneus) sont de simples aides. Ils peuvent être absents, en retard ou faux. La signalisation en place, les conditions de circulation et la prudence priment toujours.</li>
 <li>Ne recherchez jamais une économie au détriment de la sécurité : ne coupez pas le moteur en roulant et ne roulez pas au point mort.</li>
 <li>Les limitations abaissées par temps de pluie ou de brouillard, les ralentisseurs et les virages serrés viennent d&#x27;un service météo et de la carte OpenStreetMap : ils peuvent manquer ou être faux. La signalisation et l&#x27;état réel de la route priment toujours.</li>
-<li>À moto ou en scooter, n&#x27;écoutez les conseils qu&#x27;avec un kit mains libres de casque autorisé (oreillettes et écouteurs sont interdits en circulation, article R412-6-1 du code de la route). Les annonces de virages serrés, de froid ou de pluie sont tirées de la carte et d&#x27;un service météo : un virage, une chaussée glissante ou du verglas peuvent ne pas être signalés. Adaptez toujours votre vitesse à la route que vous voyez.</li>
+<li>À moto ou en scooter, les annonces de virages serrés, de froid ou de pluie sont tirées de la carte et d&#x27;un service météo : un virage, une chaussée glissante ou du verglas peuvent ne pas être signalés. Adaptez toujours votre vitesse à la route que vous voyez.</li>
+<li>CoachDrive ne signale ni les radars ni les contrôles routiers.</li>
 </ul>
+<h2>Selon votre pays</h2>
+<h3>France (y compris l&#x27;outre-mer)</h3>
+<ul>
+<li>Tenir un téléphone en main en conduisant est interdit (article R412-6-1 du code de la route).</li>
+<li>À moto ou en scooter, n&#x27;écoutez les conseils qu&#x27;avec un kit mains libres de casque autorisé : oreillettes et écouteurs sont interdits en circulation (article R412-6-1 du code de la route).</li>
+<li>Les règles du pays où vous circulez s&#x27;appliquent toujours, même si elles diffèrent de celles décrites ici.</li>
+</ul>
+<h3>Belgique</h3>
+<ul>
+<li>Tenir un téléphone en main en conduisant est interdit (article 8.4 du code de la route / artikel 8.4 van de wegcode).</li>
+<li>À moto ou en scooter, n&#x27;écoutez les conseils qu&#x27;avec un système de communication intégré au casque, dans le respect des règles de votre pays sur les écouteurs.</li>
+<li>Les règles du pays où vous circulez s&#x27;appliquent toujours, même si elles diffèrent de celles décrites ici.</li>
+</ul>
+<h3>Luxembourg</h3>
+<ul>
+<li>Tenir un téléphone en main en conduisant est interdit (code de la route (arrêté grand-ducal du 23 novembre 1955)).</li>
+<li>À moto ou en scooter, n&#x27;écoutez les conseils qu&#x27;avec un système de communication intégré au casque, dans le respect des règles de votre pays sur les écouteurs.</li>
+<li>Les règles du pays où vous circulez s&#x27;appliquent toujours, même si elles diffèrent de celles décrites ici.</li>
+</ul>
+<h3>Allemagne</h3>
+<ul>
+<li>Tenir un téléphone en main en conduisant est interdit (§ 23 Abs. 1a StVO).</li>
+<li>Le son ne doit pas réduire votre capacité à entendre la circulation (§ 23 Abs. 1 StVO) : réglez un volume modéré, à moto comme en voiture.</li>
+<li>Les règles du pays où vous circulez s&#x27;appliquent toujours, même si elles diffèrent de celles décrites ici.</li>
+</ul>
+<h3>Italie</h3>
+<ul>
+<li>Tenir un téléphone en main en conduisant est interdit (art. 173 del Codice della strada).</li>
+<li>Les casques audio sur les deux oreilles sont interdits ; seuls un kit mains libres ou une seule oreillette sont admis (art. 173 del Codice della strada).</li>
+<li>Les règles du pays où vous circulez s&#x27;appliquent toujours, même si elles diffèrent de celles décrites ici.</li>
+</ul>
+<h3>Espagne</h3>
+<ul>
+<li>Tenir un téléphone en main en conduisant est interdit (artículo 18 del Reglamento General de Circulación).</li>
+<li>Les écouteurs reliés à un appareil sonore sont interdits en conduisant (artículo 18.2 del Reglamento General de Circulación) ; à moto, utilisez uniquement un intercom intégré au casque, si les règles en vigueur l&#x27;autorisent.</li>
+<li>Les règles du pays où vous circulez s&#x27;appliquent toujours, même si elles diffèrent de celles décrites ici.</li>
+</ul>
+<h3>Suisse</h3>
+<ul>
+<li>Tenir un téléphone en main en conduisant est interdit (art. 3 al. 1 de l&#x27;ordonnance sur les règles de la circulation routière (OCR / VRV)).</li>
+<li>À moto ou en scooter, n&#x27;écoutez les conseils qu&#x27;avec un système de communication intégré au casque, dans le respect des règles de votre pays sur les écouteurs.</li>
+<li>Les règles du pays où vous circulez s&#x27;appliquent toujours, même si elles diffèrent de celles décrites ici.</li>
+</ul>
+<h3>Monaco</h3>
+<ul>
+<li>Tenir un téléphone en main en conduisant est interdit (code de la route monégasque).</li>
+<li>À moto ou en scooter, n&#x27;écoutez les conseils qu&#x27;avec un système de communication intégré au casque, dans le respect des règles de votre pays sur les écouteurs.</li>
+<li>Les règles du pays où vous circulez s&#x27;appliquent toujours, même si elles diffèrent de celles décrites ici.</li>
+</ul>
+<h3>Andorre</h3>
+<ul>
+<li>Tenir un téléphone en main en conduisant est interdit (Codi de la circulació).</li>
+<li>À moto ou en scooter, n&#x27;écoutez les conseils qu&#x27;avec un système de communication intégré au casque, dans le respect des règles de votre pays sur les écouteurs.</li>
+<li>Les règles du pays où vous circulez s&#x27;appliquent toujours, même si elles diffèrent de celles décrites ici.</li>
+</ul>
+<h3>Autres pays</h3>
+<p>Respectez le code de la route du pays où vous circulez, notamment sur l&#x27;usage du téléphone et des écouteurs au volant.</p>
 <h2>7. Nature des informations</h2>
 <ul>
-<li><strong>Consommation, coûts, autonomie, économies et notes</strong> : ce sont des estimations calculées à partir des capteurs du véhicule ou, en mode GPS, de la vitesse et des caractéristiques du modèle. En mode GPS l&#x27;écart peut être important tant que des pleins complets n&#x27;ont pas permis de recaler l&#x27;estimation. Seul un calcul de plein à plein fait foi.</li>
+<li><strong>Consommation, coûts, autonomie, économies et notes</strong> : ce sont des estimations calculées à partir des capteurs du véhicule ou, en mode GPS, de la vitesse et des caractéristiques du modèle. En mode GPS l&#x27;écart peut être important tant que des pleins complets n&#x27;ont pas permis de recaler l&#x27;estimation. Seul un calcul de plein à plein fait foi. Pour une voiture à l&#x27;E85 ou en bicarburation GPL, la précision dépend aussi des litres que vous indiquez à chaque plein.</li>
 <li><strong>Diagnostic</strong> : les libellés et niveaux de gravité des codes défaut sont génériques et indicatifs. Ils ne remplacent pas le diagnostic d&#x27;un professionnel. Si un voyant s&#x27;allume ou si le véhicule se comporte anormalement, consultez un garagiste.</li>
 <li><strong>Entretien</strong> : les rappels reposent sur vos saisies et sur des intervalles généraux. Le carnet d&#x27;entretien du constructeur fait foi.</li>
-<li><strong>Prix des carburants</strong> : ce sont des données publiques déclarées par les stations. Elles peuvent être inexactes ou dater de plusieurs jours.</li>
+<li><strong>Prix des carburants</strong> : ce sont des données publiques déclarées par les stations, disponibles pour la France métropolitaine uniquement. Elles peuvent être inexactes ou dater de plusieurs jours.</li>
 <li><strong>Cartes et relief</strong> : ils proviennent d&#x27;OpenStreetMap, base collaborative qui peut comporter des erreurs, et du modèle Copernicus.</li>
 <li><strong>Modèles de véhicules</strong> : la liste provient de l&#x27;ADEME et peut être incomplète ou comporter des erreurs.</li>
+<li><strong>Traductions</strong> : l&#x27;application et ces textes sont proposés en plusieurs langues. Les traductions ont été faites avec soin mais peuvent comporter des imprécisions.</li>
 </ul>
 <h2>8. Home Assistant et services tiers</h2>
 <ul>
 <li>L&#x27;envoi vers Home Assistant n&#x27;a lieu que si vous le configurez. Vous êtes responsable de la sécurité de votre serveur et de votre jeton d&#x27;accès : ne le communiquez à personne.</li>
-<li>CoachDrive s&#x27;appuie sur des services tiers (prix des carburants, serveurs OpenStreetMap, GitHub, services Google). Leur disponibilité n&#x27;est pas garantie et leurs propres conditions s&#x27;appliquent.</li>
-<li>Le guide d&#x27;achat d&#x27;un boîtier OBD renvoie vers des pages de vente externes (Amazon). L&#x27;éditeur ne vend rien, n&#x27;est pas responsable de ces offres, et la compatibilité d&#x27;un boîtier avec votre véhicule n&#x27;est pas garantie. Si ces liens deviennent des liens affiliés, l&#x27;application l&#x27;indiquera à côté des liens.</li>
+<li>CoachDrive s&#x27;appuie sur des services tiers (prix des carburants, serveurs OpenStreetMap, Open-Meteo, GitHub, services Google). Leur disponibilité n&#x27;est pas garantie et leurs propres conditions s&#x27;appliquent.</li>
+<li>Le guide d&#x27;achat d&#x27;un boîtier OBD et des accessoires renvoie vers des pages de vente externes (Amazon). L&#x27;éditeur ne vend rien, n&#x27;est pas responsable de ces offres, et la compatibilité d&#x27;un produit avec votre véhicule n&#x27;est pas garantie. Si ces liens deviennent des liens affiliés, l&#x27;application l&#x27;indiquera à côté des liens.</li>
 </ul>
 <h2>9. Responsabilité</h2>
-<p>CoachDrive est développée par un particulier, à titre non professionnel, et fournie en l&#x27;état. Dans les limites permises par la loi, l&#x27;éditeur ne pourra être tenu responsable des dommages résultant de l&#x27;utilisation de l&#x27;application, notamment : perte de données, décision prise sur la base d&#x27;une estimation, panne, décharge de batterie, amende ou sinistre.</p>
-<p>Ces conditions ne limitent pas la responsabilité de l&#x27;éditeur en cas de faute lourde ou intentionnelle, ni en cas de dommage corporel, et ne retirent aucun des droits que la loi vous accorde.</p>
+<p>CoachDrive est développée par un particulier, à titre non professionnel, et fournie gratuitement, en l&#x27;état. Dans les limites permises par la loi, l&#x27;éditeur ne pourra être tenu responsable des dommages résultant de l&#x27;utilisation de l&#x27;application, notamment : perte de données, décision prise sur la base d&#x27;une estimation, panne, décharge de batterie, amende ou sinistre.</p>
+<p>Ces conditions ne limitent pas la responsabilité de l&#x27;éditeur en cas de faute intentionnelle ou de faute lourde, en cas d&#x27;atteinte à la vie, au corps ou à la santé, ni dans les autres cas où la loi applicable interdit de la limiter. Elles ne retirent aucun des droits que la loi vous accorde.</p>
 <h2>10. Propriété intellectuelle</h2>
 <ul>
 <li>L&#x27;application (code, textes, interface, icônes) appartient à l&#x27;éditeur. Elle vous est concédée pour un usage personnel. Toute reproduction, modification ou rediffusion est interdite sans autorisation, sauf dans les cas prévus par la loi.</li>
 <li>Les données et composants tiers restent soumis à leur propre licence (voir « Licences et crédits »).</li>
-<li>Les marques citées (constructeurs automobiles, Home Assistant, Android, Wear OS, Google Play, fabricants de boîtiers OBD) appartiennent à leurs propriétaires. CoachDrive n&#x27;est affiliée à aucun d&#x27;eux.</li>
+<li>Les marques citées (constructeurs automobiles, Home Assistant, Android, Wear OS, Google Play, fabricants de boîtiers OBD et d&#x27;accessoires) appartiennent à leurs propriétaires. CoachDrive n&#x27;est affiliée à aucun d&#x27;eux.</li>
 </ul>
 <p>La voix réaliste proposée en option utilise le modèle Supertonic 3 de Supertone Inc., distribué sous licence BigScience Open RAIL-M. En l&#x27;utilisant, vous vous engagez à respecter les restrictions d&#x27;usage de cette licence (paragraphe 5 et annexe A) : notamment ne pas l&#x27;employer en violation de la loi, pour tromper, harceler, usurper l&#x27;identité d&#x27;une personne ou nuire à autrui. Dans CoachDrive, elle sert uniquement à lire les conseils de conduite produits par l&#x27;application.</p>
 <h2>11. Données personnelles</h2>
 <p>Le traitement de vos données est décrit dans la politique de confidentialité, consultable dans l&#x27;application (Réglages, rubrique « À propos et mentions légales »).</p>
 <h2>12. Évolution et arrêt du service</h2>
-<p>L&#x27;éditeur peut faire évoluer, suspendre ou arrêter l&#x27;application ou les services associés (par exemple la mise à jour des cartes). Vos données restent sur votre téléphone tant que vous ne les supprimez pas.</p>
+<p>L&#x27;éditeur peut faire évoluer, suspendre ou arrêter l&#x27;application ou les services associés (par exemple la mise à jour des cartes ou des traductions). Vos données restent sur votre téléphone tant que vous ne les supprimez pas.</p>
 <h2>13. Modification des conditions</h2>
 <p>Toute nouvelle version des présentes conditions vous sera présentée dans l&#x27;application. Pour continuer à utiliser CoachDrive, vous devrez l&#x27;accepter.</p>
 <h2>14. Droit applicable et litiges</h2>
-<p>Les présentes conditions sont soumises au droit français. En cas de difficulté, contactez d&#x27;abord l&#x27;éditeur pour rechercher une solution amiable. À défaut, le litige sera porté devant la juridiction française compétente.</p>
+<p>Les présentes conditions sont soumises au droit français. Si vous résidez dans un autre pays, vous gardez la protection que vous accordent les règles impératives de votre pays de résidence, et vous pouvez saisir les tribunaux de ce pays. En cas de difficulté, contactez d&#x27;abord l&#x27;éditeur pour rechercher une solution amiable.</p>
 <h2>15. Contact</h2>
 <p>devbat – devbatapp@gmail.com</p>
 </body></html>

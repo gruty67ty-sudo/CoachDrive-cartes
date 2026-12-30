@@ -1,0 +1,89 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>Privacidad – CoachDrive</title>
+<style>body{font-family:system-ui,sans-serif;max-width:46rem;margin:0 auto;padding:1rem 16px 3rem;line-height:1.55;color:#1d2a22;background:#fff}
+nav a{margin-right:1rem} nav.l{font-size:.85rem;margin-top:.3rem} h1{font-size:1.6rem} h2{font-size:1.15rem;margin-top:1.6rem} h3{font-size:1rem;margin:1.1rem 0 .3rem} a{color:#1f7a4d}
+@media (prefers-color-scheme:dark){body{color:#e3ebe6;background:#121a15} a{color:#6fd3a0}}</style></head>
+<body><nav><a href="cgu.html">Condiciones de uso</a> <a href="confidentialite.html">Privacidad</a> <a href="mentions.html">Aviso legal</a> <a href="licences.html">Licencias y créditos</a></nav><nav class="l"><a href="../confidentialite.html" hreflang="fr">Français</a> · <a href="../en/confidentialite.html" hreflang="en">English</a> · <a href="../de/confidentialite.html" hreflang="de">Deutsch</a> · <a href="../it/confidentialite.html" hreflang="it">Italiano</a> · <strong>Español</strong> · <a href="../nl/confidentialite.html" hreflang="nl">Nederlands</a></nav>
+<h1>Política de privacidad</h1>
+<p>Versión 8 del 30 de diciembre de 2026.</p>
+<h2>En resumen</h2>
+<ul>
+<li>Sin cuenta, sin publicidad, sin medición de audiencia, sin venta de datos.</li>
+<li>Sus datos permanecen en su teléfono. El editor no tiene acceso a ellos y no gestiona ningún servidor que los reciba.</li>
+<li>Algunas funciones consultan servicios externos, indicados a continuación. Les transmiten la dirección IP de su teléfono y, en algunos casos, una ubicación aproximada. Puede desactivar estas funciones en Ajustes, sección Privacidad.</li>
+</ul>
+<h2>1. Responsable</h2>
+<p>La aplicación la publica devbat, particular (devbatapp@gmail.com). El editor no recibe ningún dato de la aplicación. Cada servicio externo mencionado es responsable de los datos que recibe.</p>
+<h2>2. Datos guardados en su teléfono</h2>
+<ul>
+<li><strong>Ubicación</strong>: posición GPS, velocidad y altitud durante los trayectos, también con la aplicación cerrada o la pantalla apagada. Sirven para medir los trayectos, anunciar límites de velocidad, rotondas y pendientes, y reconocer sus trayectos habituales y los lugares a los que pone nombre (casa, trabajo…).</li>
+<li><strong>Vehículo</strong>: datos leídos por el adaptador OBD, como el número de bastidor (VIN), el kilometraje, el régimen, la velocidad, el consumo, las temperaturas y los códigos de avería.</li>
+<li><strong>Accesorios Bluetooth</strong> (si los utiliza): identificador, presión, temperatura y pila de los sensores de neumáticos que asocia; tensiones medidas por el comprobador de batería. Los sensores de neumáticos emiten sus mediciones a todos los dispositivos cercanos: la aplicación solo guarda los que usted asocia a sus ruedas.</li>
+<li><strong>Su uso</strong>: trayectos y notas, repostajes y precios pagados, carburante utilizado, gastos, mantenimiento, talleres y estaciones que anota (con su teléfono y dirección si los indica), archivos adjuntos (fotos de facturas…), perfiles de sus coches.</li>
+<li><strong>Ajustes</strong>: entre ellos el idioma elegido, la dirección de su servidor Home Assistant y su token de acceso.</li>
+<li><strong>Barómetro</strong>: la presión medida por el teléfono o el reloj, que sirve para calcular la pendiente.</li>
+<li><strong>Detección de conducción</strong> (modo GPS, si la activa): Android indica a la aplicación cuándo sube o baja del coche, para iniciar y terminar los trayectos. Este reconocimiento de actividad lo calculan en el teléfono los servicios de Google Play; la aplicación solo recibe «en un vehículo» o «ya no está en un vehículo» y no lo guarda.</li>
+<li><strong>Pegatina NFC</strong> (si utiliza una): solo contiene el número interno de su vehículo en la aplicación, nada más.</li>
+<li><strong>Registro técnico</strong>: un informe en caso de cierre inesperado, guardado en el teléfono. Solo se envía si usted decide compartirlo.</li>
+</ul>
+<p>Estos datos se almacenan en el espacio privado de la aplicación, inaccesible para otras aplicaciones. Se conservan hasta que usted los borre (un trayecto, un repostaje, un coche…) o desinstale la aplicación.</p>
+<h2>3. Lo que sale de su teléfono</h2>
+<ul>
+<li><strong>Precios de los carburantes</strong> (desactivable): para mostrar las estaciones cercanas, la aplicación envía las coordenadas de su posición al servicio público data.economie.gouv.fr (Ministerio de Economía francés).</li>
+<li><strong>Mapas, base de modelos, voz realista y traducciones</strong>: los archivos se descargan de GitHub (GitHub, Inc., grupo Microsoft, Estados Unidos), que recibe la dirección IP del teléfono y el nombre de las zonas o del idioma solicitados.</li>
+<li><strong>Datos viales sobre la marcha</strong> (desactivable): cuando conduce por una zona no descargada, la aplicación pide las carreteras de una pequeña zona a su alrededor a los servidores públicos de la API Overpass de OpenStreetMap (overpass-api.de, overpass.kumi.systems), gestionados por voluntarios en Alemania. Así se les revela su posición aproximada.</li>
+<li><strong>Direcciones</strong>: para mostrar la dirección de sus lugares habituales, la aplicación utiliza el servicio de geocodificación de Android (normalmente proporcionado por Google), que recibe las coordenadas de esos lugares.</li>
+<li><strong>Meteorología</strong> (desactivable): durante un trayecto, la aplicación consulta el tiempo actual (temperatura, lluvia, niebla) al servicio gratuito Open-Meteo (Suiza), como máximo cada 15 minutos, para avisarle y adaptar los límites con lluvia. Solo se envía una posición redondeada a 1 km aproximadamente; Open-Meteo no recibe ningún identificador ni ningún trayecto.</li>
+<li><strong>Enlaces de compra</strong>: la guía de adaptadores y accesorios abre páginas de Amazon en su navegador o en la aplicación de Amazon. Amazon recibe entonces la información habitual de una visita conforme a su propia política; la aplicación no le transmite nada más.</li>
+<li><strong>Rutas y llamadas</strong>: cuando pulsa «Ir», «Ruta» o «Llamar», el destino o el número se pasan a la aplicación de mapas, a Waze o al teléfono, que los tratan según sus propias normas.</li>
+<li><strong>Home Assistant</strong>: solo si lo configura. Los datos de sus coches (estadísticas, datos en tiempo real, trayectos, mantenimiento, códigos de avería, neumáticos, batería) se envían a su propio servidor y, en su caso, a través de Nabu Casa si utiliza su acceso remoto. Su posición GPS no se envía.</li>
+<li><strong>Reloj</strong>: si utiliza la aplicación para reloj, cierta información (presión, consumo, alertas) pasa entre el teléfono y el reloj a través de los servicios de Google Play.</li>
+<li><strong>Copia de seguridad de Android</strong>: si la copia de seguridad está activada en los ajustes de Android, sus datos (incluido el token de Home Assistant, pero sin los mapas) se incluyen en la copia de su cuenta de Google, cifrada cuando la pantalla está bloqueada con un código. También se recuperan al pasar a un teléfono nuevo.</li>
+<li><strong>Exportación y envío</strong>: cuando exporta una copia de seguridad o un informe, usted elige el destinatario.</li>
+<li><strong>Síntesis de voz</strong>: las frases del coach las lee la voz realista, calculada en el teléfono, o el motor de voz de Android, según sus propias normas.</li>
+<li><strong>Google Play</strong>: Google recopila estadísticas de instalación e informes de errores conforme a su propia política de privacidad.</li>
+<li><strong>Prueba cerrada</strong>: el editor conoce la dirección de correo electrónico que le dio para formar parte de los probadores y los mensajes que le envía. Solo los utiliza para la prueba y la asistencia.</li>
+</ul>
+<p>Algunos de estos servicios (Google, GitHub) pueden transferir datos a Estados Unidos, con las garantías que establecen (Marco de Privacidad de Datos UE-EE. UU., cláusulas contractuales tipo).</p>
+<h2>4. Base jurídica</h2>
+<p>Estos tratamientos sirven para hacer funcionar las funciones que usted decide utilizar. La ubicación, el Bluetooth, el NFC y las notificaciones dependen de permisos de Android, que puede retirar en cualquier momento en los ajustes del teléfono; las funciones afectadas dejan entonces de funcionar. Para los datos que conserva (correo electrónico de probador, mensajes), el editor se basa en su solicitud de participar en la prueba o de obtener una respuesta.</p>
+<h2>5. Seguridad</h2>
+<p>Las comunicaciones con los servicios mencionados están cifradas (HTTPS). En el caso de Home Assistant, lo están si la dirección que introduce empieza por «https». Proteja su teléfono con un código de bloqueo.</p>
+<h2>6. Sus derechos</h2>
+<p>Como sus datos están en su teléfono, puede consultarlos, corregirlos, exportarlos y borrarlos directamente en la aplicación. Desinstalar la aplicación lo borra todo, salvo una posible copia de seguridad de su cuenta de Google, que puede eliminar desde esa cuenta.</p>
+<p>Para los datos que conserva el editor (correo electrónico de probador, mensajes), dispone de los derechos de acceso, rectificación, supresión, oposición, limitación y portabilidad: escriba a devbatapp@gmail.com. Recibirá una respuesta en el plazo de un mes.</p>
+<h2>Según su país</h2>
+<h3>Francia (incluidos los territorios de ultramar)</h3>
+<p>Los tratamientos se rigen por el Reglamento General de Protección de Datos (Reglamento (UE) 2016/679, «RGPD») y por la normativa nacional: loi n° 78-17 du 6 janvier 1978 (loi « Informatique et Libertés »).</p>
+<p>Puede presentar una reclamación ante la autoridad de control: Commission nationale de l&#x27;informatique et des libertés (CNIL) (www.cnil.fr).</p>
+<h3>Bélgica</h3>
+<p>Los tratamientos se rigen por el Reglamento General de Protección de Datos (Reglamento (UE) 2016/679, «RGPD») y por la normativa nacional: loi du 30 juillet 2018 / wet van 30 juli 2018.</p>
+<p>Puede presentar una reclamación ante la autoridad de control: Autorité de protection des données / Gegevensbeschermingsautoriteit (www.autoriteprotectiondonnees.be / www.gegevensbeschermingsautoriteit.be).</p>
+<h3>Luxemburgo</h3>
+<p>Los tratamientos se rigen por el Reglamento General de Protección de Datos (Reglamento (UE) 2016/679, «RGPD») y por la normativa nacional: loi du 1er août 2018.</p>
+<p>Puede presentar una reclamación ante la autoridad de control: Commission nationale pour la protection des données (CNPD) (cnpd.public.lu).</p>
+<h3>Alemania</h3>
+<p>Los tratamientos se rigen por el Reglamento General de Protección de Datos (Reglamento (UE) 2016/679, «RGPD») y por la normativa nacional: Bundesdatenschutzgesetz (BDSG).</p>
+<p>Puede presentar una reclamación ante la autoridad de control: la autoridad de protección de datos de su Land o el Bundesbeauftragter für den Datenschutz und die Informationsfreiheit (BfDI) (www.bfdi.bund.de).</p>
+<h3>Italia</h3>
+<p>Los tratamientos se rigen por el Reglamento General de Protección de Datos (Reglamento (UE) 2016/679, «RGPD») y por la normativa nacional: Codice in materia di protezione dei dati personali (d.lgs. 196/2003).</p>
+<p>Puede presentar una reclamación ante la autoridad de control: Garante per la protezione dei dati personali (www.garanteprivacy.it).</p>
+<h3>España</h3>
+<p>Los tratamientos se rigen por el Reglamento General de Protección de Datos (Reglamento (UE) 2016/679, «RGPD») y por la normativa nacional: Ley Orgánica 3/2018 de Protección de Datos Personales y garantía de los derechos digitales (LOPDGDD).</p>
+<p>Puede presentar una reclamación ante la autoridad de control: Agencia Española de Protección de Datos (AEPD) (www.aepd.es).</p>
+<h3>Suiza</h3>
+<p>Los tratamientos se rigen por la normativa nacional: loi fédérale sur la protection des données du 25 septembre 2020 (LPD / DSG). Cuando servicios situados en la Unión Europea o en Estados Unidos reciben datos, aplican sus propias garantías.</p>
+<p>Puede presentar una reclamación ante la autoridad de control: Préposé fédéral à la protection des données et à la transparence (PFPDT / EDÖB) (www.edoeb.admin.ch).</p>
+<h3>Mónaco</h3>
+<p>Los tratamientos se rigen por la normativa nacional: loi n° 1.565 du 3 décembre 2024 relative à la protection des données personnelles. Cuando servicios situados en la Unión Europea o en Estados Unidos reciben datos, aplican sus propias garantías.</p>
+<p>Puede presentar una reclamación ante la autoridad de control: Autorité de protection des données personnelles (APDP) (www.apdp.mc).</p>
+<h3>Andorra</h3>
+<p>Los tratamientos se rigen por la normativa nacional: Llei 29/2021, del 28 d&#x27;octubre, qualificada de protecció de dades personals. Cuando servicios situados en la Unión Europea o en Estados Unidos reciben datos, aplican sus propias garantías.</p>
+<p>Puede presentar una reclamación ante la autoridad de control: Agència Andorrana de Protecció de Dades (APDA) (www.apda.ad).</p>
+<h3>Otros países</h3>
+<p>Puede presentar una reclamación ante la autoridad de protección de datos de su país. En la Unión Europea, los tratamientos se rigen por el Reglamento (UE) 2016/679 («RGPD»).</p>
+<h2>7. Público</h2>
+<p>La aplicación está dirigida a conductores. No está destinada a niños.</p>
+<h2>8. Cambios</h2>
+<p>Cualquier nueva versión de esta política se le mostrará en la aplicación.</p>
+</body></html>
